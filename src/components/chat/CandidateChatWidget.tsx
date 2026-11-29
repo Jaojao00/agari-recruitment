@@ -381,6 +381,8 @@ export default function CandidateChatWidget() {
     }
   };
 
+  const isJobDetailPage = pathname?.startsWith("/viec-lam/");
+
   return (
     <div
       className={`fixed z-50 flex flex-col items-end transition-all duration-200 ${
@@ -388,7 +390,9 @@ export default function CandidateChatWidget() {
           ? "inset-x-2 bottom-2 sm:inset-auto sm:bottom-5 sm:right-5"
           : isTucked
             ? "bottom-24 right-0 md:bottom-5 md:right-5"
-            : "bottom-24 right-3 md:bottom-5 md:right-5"
+            : isJobDetailPage
+              ? "bottom-24 right-3 md:bottom-24 md:right-5"
+              : "bottom-24 right-3 md:bottom-5 md:right-5"
       }`}
     >
       {/* Chat Window */}
@@ -398,7 +402,7 @@ export default function CandidateChatWidget() {
           <div className="bg-gradient-to-r from-[#D90000] to-[#FF3B30] px-4 py-3.5 text-white flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2.5">
               <div className="relative">
-                <div className="w-10 h-10 rounded-full bg-white text-[#D90000] font-black flex items-center justify-center text-sm shadow">
+                <div className="w-10 h-10 rounded-full bg-white text-[#D90000] font-black flex items-center justify-center text-[10px] tracking-tighter shadow">
                   AGARI
                 </div>
                 <span className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-[#D90000] rounded-full"></span>
