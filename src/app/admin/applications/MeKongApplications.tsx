@@ -219,7 +219,13 @@ export default function MeKongApplications({ jobIdFilter = "lap-vo-dong-thap,tho
             </span>
             <Select value={shiftFilter} onValueChange={(val) => setShiftFilter(val || "ALL")}>
               <SelectTrigger className="h-8 min-w-[200px] sm:w-[240px] bg-slate-50 text-xs font-semibold">
-                <SelectValue placeholder="Tất cả ca làm việc" />
+                <SelectValue>
+                  {shiftFilter === "ALL"
+                    ? `Tất cả ca làm việc (${data.length})`
+                    : shiftFilter === "__EMPTY__"
+                      ? "Chưa chọn ca"
+                      : shiftFilter}
+                </SelectValue>
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="ALL">Tất cả ca làm việc ({data.length})</SelectItem>
