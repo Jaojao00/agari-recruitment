@@ -1,0 +1,19 @@
+{
+  "name": "AGARI CSKH - Tư vấn tuyển dụng",
+  "short_name": "AGARI CSKH",
+  "description": "Ứng dụng trực Chat Online & hỗ trợ ứng viên dành cho Nhân viên tư vấn AGARI.",
+  "start_url": "/admin/chat",
+  "scope": "/admin",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#D90000",
+  "theme_color": "#D90000",
+  "icons": [
+    {
+      "src": "/agari-cskh-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

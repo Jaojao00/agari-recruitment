@@ -17,7 +17,13 @@ import {
   PanelLeftOpen,
   UserCheck,
   MessageSquare,
+  Download,
 } from "lucide-react";
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+}
 import { Button } from "@/components/ui/button";
 
 function AdminSidebar({
@@ -197,10 +203,14 @@ function AdminHeader({
   isSidebarOpen,
   toggleSidebar,
   unreadChatCount,
+  installPrompt,
+  onInstallApp,
 }: {
   isSidebarOpen: boolean;
   toggleSidebar: () => void;
   unreadChatCount: number;
+  installPrompt: BeforeInstallPromptEvent | null;
+  onInstallApp: () => void;
 }) {
   const { user, isConsultant, logout } = useAuth();
   const [currentDate, setCurrentDate] = useState("");
@@ -291,6 +301,18 @@ function AdminHeader({
           )}
         </Link>
 
+        {installPrompt && (
+          <button
+            type="button"
+            onClick={onInstallApp}
+            title="Cài đặt App AGARI CSKH lên màn hình"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-yellow-400 hover:bg-yellow-300 text-red-950 text-xs font-black shadow-sm transition-colors"
+          >
+            <Download size={14} />
+            <span>Cài App</span>
+          </button>
+        )}
+
         <div className="w-9 h-9 rounded-full bg-white text-[#D90000] flex items-center justify-center font-bold shadow-md ring-2 ring-white/20">
           {user?.email?.charAt(0).toUpperCase()}
         </div>
@@ -318,6 +340,54 @@ function AdminGuard({ children }: { children: React.ReactNode }) {
 
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [unreadChatCount, setUnreadChatCount] = useState(0);
+  const [installPrompt, setInstallPrompt] =
+    useState<BeforeInstallPromptEvent | null>(null);
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    let manifestLink = document.querySelector<HTMLLinkElement>('link[rel="manifest"]');
+    if (!manifestLink) {
+      manifestLink = document.createElement("link");
+      manifestLink.rel = "manifest";
+      document.head.appendChild(manifestLink);
+    }
+    manifestLink.href = "/admin-manifest.webmanifest";
+
+    let appleIcon = document.querySelector<HTMLLinkElement>('link[rel="apple-touch-icon"]');
+    if (!appleIcon) {
+      appleIcon = document.createElement("link");
+      appleIcon.rel = "apple-touch-icon";
+      document.head.appendChild(appleIcon);
+    }
+    appleIcon.href = "/agari-cskh-icon.png";
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker
+        .register("/admin-sw.js", { scope: "/admin" })
+        .catch(() => {});
+    }
+
+    const onBeforeInstall = (e: Event) => {
+      e.preventDefault();
+      setInstallPrompt(e as BeforeInstallPromptEvent);
+    };
+    const onInstalled = () => setInstallPrompt(null);
+    window.addEventListener("beforeinstallprompt", onBeforeInstall);
+    window.addEventListener("appinstalled", onInstalled);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", onBeforeInstall);
+      window.removeEventListener("appinstalled", onInstalled);
+    };
+  }, []);
+
+  const handleInstallApp = async () => {
+    if (!installPrompt) return;
+    await installPrompt.prompt();
+    const choice = await installPrompt.userChoice;
+    if (choice.outcome === "accepted") {
+      setInstallPrompt(null);
+    }
+  };
 
   const fetchUnreadSummary = useCallback(async () => {
     if (!user || pathname === "/admin/login" || pathname.startsWith("/admin/chat")) {
@@ -406,6 +476,8 @@ function AdminGuard({ children }: { children: React.ReactNode }) {
           isSidebarOpen={isSidebarOpen}
           toggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)}
           unreadChatCount={unreadChatCount}
+          installPrompt={installPrompt}
+          onInstallApp={handleInstallApp}
         />
         <main className={`flex-1 overflow-auto p-3 md:p-8 ${isConsultant ? "pb-3" : "pb-20"}`}>
           <div className="w-full">{children}</div>
