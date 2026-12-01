@@ -4,7 +4,7 @@ import {
   APPLICATION_STATUS_OPTIONS,
   getApplicationStatusMeta,
 } from "@/lib/constants/application-status";
-import { Loader2, Eye, EyeOff, Clock } from "lucide-react";
+import { Loader2, Eye, EyeOff, Clock, Filter } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -36,6 +36,7 @@ export default function MeKongApplications({ jobIdFilter = "lap-vo-dong-thap,tho
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState(0);
   const [shiftFilter, setShiftFilter] = useState("ALL");
+  const [statusFilter, setStatusFilter] = useState("ALL");
   const [updatingStatus, setUpdatingStatus] = useState<string | null>(null);
   const [revealedCccd, setRevealedCccd] = useState<Record<string, boolean>>({});
   
@@ -73,6 +74,7 @@ export default function MeKongApplications({ jobIdFilter = "lap-vo-dong-thap,tho
 
   useEffect(() => {
     setShiftFilter("ALL");
+    setStatusFilter("ALL");
     fetchApplications();
   }, [fetchApplications]);
 
@@ -167,7 +169,7 @@ export default function MeKongApplications({ jobIdFilter = "lap-vo-dong-thap,tho
     ),
   ).sort((a, b) => a.localeCompare(b, "vi"));
 
-  const getFilteredData = (tabIndex: number) => {
+  const getShiftFilteredData = (tabIndex: number) => {
     return data.filter((app) => {
       const matchStatus = tabs[tabIndex].statuses.includes(app.status || "NEW");
       if (!matchStatus) return false;
@@ -176,6 +178,21 @@ export default function MeKongApplications({ jobIdFilter = "lap-vo-dong-thap,tho
       return (app.workSchedule || "").trim() === shiftFilter;
     });
   };
+
+  const getFilteredData = (tabIndex: number) => {
+    const list = getShiftFilteredData(tabIndex);
+    if (tabIndex !== activeTab || statusFilter === "ALL") return list;
+    return list.filter((app) => (app.status || "NEW") === statusFilter);
+  };
+
+  const activeTabShiftData = getShiftFilteredData(activeTab);
+  const activeTabStatusOptions = tabs[activeTab].statuses.map((st) => {
+    const meta = getApplicationStatusMeta(st);
+    const count = activeTabShiftData.filter(
+      (app) => (app.status || "NEW") === st,
+    ).length;
+    return { value: st, label: meta.label, count };
+  });
 
   const maskCCCD = (cccd: string) => {
     if (!cccd || cccd.length < 4) return "********";
@@ -194,17 +211,20 @@ export default function MeKongApplications({ jobIdFilter = "lap-vo-dong-thap,tho
   return (
     <>
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden min-h-[500px]">
-        {/* Tabs & Shift Filter */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between border-b border-gray-200 gap-2 md:gap-4 pr-3 sm:pr-4">
+        {/* Tabs & Filters */}
+        <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between border-b border-gray-200 gap-2 xl:gap-4 pr-3 sm:pr-4">
           <div className="flex overflow-x-auto no-scrollbar">
             {tabs.map((tab, idx) => {
-              const count = getFilteredData(idx).length;
+              const count = getShiftFilteredData(idx).length;
               const isActive = activeTab === idx;
               return (
                 <button
                   key={idx}
-                  onClick={() => setActiveTab(idx)}
-                  className={`px-3.5 sm:px-6 py-3 sm:py-4 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${isActive ? "border-b-2 border-[#D90000] text-[#D90000]" : "text-gray-500 hover:text-gray-700"}`}
+                  onClick={() => {
+                    setActiveTab(idx);
+                    setStatusFilter("ALL");
+                  }}
+                  className={`px-3.5 sm:px-5 py-3 sm:py-4 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${isActive ? "border-b-2 border-[#D90000] text-[#D90000]" : "text-gray-500 hover:text-gray-700"}`}
                 >
                   {tab.label} ({count})
                 </button>
@@ -212,40 +232,68 @@ export default function MeKongApplications({ jobIdFilter = "lap-vo-dong-thap,tho
             })}
           </div>
 
-          <div className="flex items-center gap-2 px-3 pb-2.5 md:px-0 md:pb-0 shrink-0">
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-gray-500 whitespace-nowrap">
-              <Clock size={14} className="text-[#D90000]" />
-              Ca làm:
-            </span>
-            <Select value={shiftFilter} onValueChange={(val) => setShiftFilter(val || "ALL")}>
-              <SelectTrigger className="h-8 min-w-[200px] sm:w-[240px] bg-slate-50 text-xs font-semibold">
-                <SelectValue>
-                  {shiftFilter === "ALL"
-                    ? `Tất cả ca làm việc (${data.length})`
-                    : shiftFilter === "__EMPTY__"
-                      ? "Chưa chọn ca"
-                      : shiftFilter}
-                </SelectValue>
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="ALL">Tất cả ca làm việc ({data.length})</SelectItem>
-                {shiftOptions.map((shift) => {
-                  const shiftCount = data.filter(
-                    (app) => (app.workSchedule || "").trim() === shift,
-                  ).length;
-                  return (
-                    <SelectItem key={shift} value={shift}>
-                      {shift} ({shiftCount})
+          <div className="flex flex-wrap items-center gap-2.5 px-3 pb-2.5 xl:px-0 xl:pb-0 shrink-0">
+            <div className="flex items-center gap-1.5">
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-gray-500 whitespace-nowrap">
+                <Clock size={14} className="text-[#D90000]" />
+                Ca làm:
+              </span>
+              <Select value={shiftFilter} onValueChange={(val) => setShiftFilter(val || "ALL")}>
+                <SelectTrigger className="h-8 min-w-[175px] sm:w-[210px] bg-slate-50 text-xs font-semibold">
+                  <SelectValue>
+                    {shiftFilter === "ALL"
+                      ? `Tất cả ca làm việc (${data.length})`
+                      : shiftFilter === "__EMPTY__"
+                        ? "Chưa chọn ca"
+                        : shiftFilter}
+                  </SelectValue>
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="ALL">Tất cả ca làm việc ({data.length})</SelectItem>
+                  {shiftOptions.map((shift) => {
+                    const shiftCount = data.filter(
+                      (app) => (app.workSchedule || "").trim() === shift,
+                    ).length;
+                    return (
+                      <SelectItem key={shift} value={shift}>
+                        {shift} ({shiftCount})
+                      </SelectItem>
+                    );
+                  })}
+                  {data.some((app) => !(app.workSchedule || "").trim()) && (
+                    <SelectItem value="__EMPTY__">
+                      Chưa chọn ca ({data.filter((app) => !(app.workSchedule || "").trim()).length})
                     </SelectItem>
-                  );
-                })}
-                {data.some((app) => !(app.workSchedule || "").trim()) && (
-                  <SelectItem value="__EMPTY__">
-                    Chưa chọn ca ({data.filter((app) => !(app.workSchedule || "").trim()).length})
+                  )}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="flex items-center gap-1.5">
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-gray-500 whitespace-nowrap">
+                <Filter size={13} className="text-[#D90000]" />
+                Trạng thái:
+              </span>
+              <Select value={statusFilter} onValueChange={(val) => setStatusFilter(val || "ALL")}>
+                <SelectTrigger className="h-8 min-w-[165px] sm:w-[195px] bg-slate-50 text-xs font-semibold">
+                  <SelectValue>
+                    {statusFilter === "ALL"
+                      ? `Tất cả trạng thái (${activeTabShiftData.length})`
+                      : `${getApplicationStatusMeta(statusFilter).label} (${activeTabStatusOptions.find((o) => o.value === statusFilter)?.count ?? 0})`}
+                  </SelectValue>
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="ALL">
+                    Tất cả trạng thái ({activeTabShiftData.length})
                   </SelectItem>
-                )}
-              </SelectContent>
-            </Select>
+                  {activeTabStatusOptions.map((opt) => (
+                    <SelectItem key={opt.value} value={opt.value}>
+                      {opt.label} ({opt.count})
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
           </div>
         </div>
 
