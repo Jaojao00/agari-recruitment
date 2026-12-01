@@ -149,6 +149,34 @@ export default function AdminChatPage() {
   const [profileDraft, setProfileDraft] = useState<Partial<OnlineProfile>>({});
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const prevUnreadRef = useRef<number | null>(null);
+
+  const playNotificationChime = useCallback(() => {
+    try {
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext })
+          .webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+      [880, 1174.66].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now + i * 0.11);
+        gain.gain.setValueAtTime(0.001, now + i * 0.11);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.11 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.11);
+        osc.stop(now + i * 0.11 + 0.26);
+      });
+    } catch {
+      // ignore audio autoplay restrictions
+    }
+  }, []);
 
   const fetchChatData = useCallback(
     async (roomToLoad?: string, isSilent = false) => {
@@ -164,6 +192,25 @@ export default function AdminChatPage() {
           const fetchedThreads: ChatThreadSummary[] = data.threads || [];
           setThreads(fetchedThreads);
           if (typeof data.totalUnread === "number") {
+            if (
+              prevUnreadRef.current !== null &&
+              data.totalUnread > prevUnreadRef.current
+            ) {
+              playNotificationChime();
+              if (
+                typeof Notification !== "undefined" &&
+                Notification.permission === "granted"
+              ) {
+                new Notification("AGARI CSKH • Tin nhắn mới", {
+                  body: `Bạn có ${data.totalUnread} tin nhắn ứng viên chưa đọc.`,
+                });
+              }
+            }
+            prevUnreadRef.current = data.totalUnread;
+            document.title =
+              data.totalUnread > 0
+                ? `(${data.totalUnread}) Chat CSKH | AGARI`
+                : "Chat CSKH | AGARI";
             window.dispatchEvent(
               new CustomEvent("admin-chat-unread-count", {
                 detail: data.totalUnread,
