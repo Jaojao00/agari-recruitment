@@ -32,7 +32,10 @@ function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
   return (
     <tbody
       data-slot="table-body"
-      className={cn("[&_tr:last-child]:border-0", className)}
+      className={cn(
+        "[&_tr:last-child]:border-0 [&_tr]:transition-colors [&_tr]:duration-150 [&_tr:hover]:bg-amber-50/90 [&_tr:hover_td]:shadow-[inset_0_1.5px_0_0_#f59e0b,inset_0_-1.5px_0_0_#f59e0b] [&_tr:hover_td:first-child]:shadow-[inset_4px_0_0_0_#D90000,inset_0_1.5px_0_0_#f59e0b,inset_0_-1.5px_0_0_#f59e0b] [&_tr:hover_td:last-child]:shadow-[inset_-1.5px_0_0_0_#f59e0b,inset_0_1.5px_0_0_#f59e0b,inset_0_-1.5px_0_0_#f59e0b]",
+        className
+      )}
       {...props}
     />
   )
