@@ -9,6 +9,8 @@ export interface AppAdminUser {
 
 export const CONSULTANT_EMAILS = [
   "tuvan@agari.vn",
+  "tuvan2@agari.vn",
+  "tuvan3@agari.vn",
   "cskh@agari.vn",
 ];
 

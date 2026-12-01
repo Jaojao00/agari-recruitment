@@ -4,10 +4,55 @@ import crypto from "crypto";
 import { getAdminRole } from "@/lib/auth/roles";
 
 const COOKIE_NAME = "agari_consultant_session";
-const DEFAULT_CONSULTANT_EMAIL =
-  process.env.CONSULTANT_EMAIL?.trim().toLowerCase() || "tuvan@agari.vn";
 const DEFAULT_CONSULTANT_PASSWORD =
   process.env.CONSULTANT_PASSWORD?.trim() || "AgariTuvan@2026";
+
+interface ConsultantCredential {
+  email: string;
+  password: string;
+  displayName: string;
+}
+
+function getConsultantAccounts(): ConsultantCredential[] {
+  const defaults: ConsultantCredential[] = [
+    {
+      email:
+        process.env.CONSULTANT_EMAIL?.trim().toLowerCase() || "tuvan@agari.vn",
+      password: DEFAULT_CONSULTANT_PASSWORD,
+      displayName: "Nhân viên tư vấn 1",
+    },
+    {
+      email: "tuvan2@agari.vn",
+      password:
+        process.env.CONSULTANT_2_PASSWORD?.trim() || "AgariTuvan2@2026",
+      displayName: "Nhân viên tư vấn 2",
+    },
+    {
+      email: "tuvan3@agari.vn",
+      password:
+        process.env.CONSULTANT_3_PASSWORD?.trim() || "AgariTuvan3@2026",
+      displayName: "Nhân viên tư vấn 3",
+    },
+  ];
+
+  const extra = process.env.CONSULTANT_ACCOUNTS?.trim();
+  if (extra) {
+    for (const pair of extra.split(",")) {
+      const [rawEmail, rawPass] = pair.split(":");
+      const email = rawEmail?.trim().toLowerCase();
+      const password = rawPass?.trim();
+      if (email && password) {
+        defaults.push({
+          email,
+          password,
+          displayName: "Nhân viên tư vấn",
+        });
+      }
+    }
+  }
+
+  return defaults;
+}
 
 function getSessionSecret() {
   return (
@@ -17,9 +62,9 @@ function getSessionSecret() {
   );
 }
 
-function signEmail(email: string): string {
+function signEmail(email: string, displayName: string): string {
   const payload = Buffer.from(
-    JSON.stringify({ email, role: "consultant", iat: Date.now() }),
+    JSON.stringify({ email, displayName, role: "consultant", iat: Date.now() }),
   ).toString("base64url");
   const sig = crypto
     .createHmac("sha256", getSessionSecret())
@@ -28,7 +73,9 @@ function signEmail(email: string): string {
   return `${payload}.${sig}`;
 }
 
-function verifyToken(token?: string): { email: string } | null {
+function verifyToken(
+  token?: string,
+): { email: string; displayName: string } | null {
   if (!token || !token.includes(".")) return null;
   const [payload, sig] = token.split(".");
   if (!payload || !sig) return null;
@@ -43,7 +90,10 @@ function verifyToken(token?: string): { email: string } | null {
   try {
     const parsed = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
     if (parsed?.email && getAdminRole(parsed.email) === "consultant") {
-      return { email: parsed.email };
+      return {
+        email: parsed.email,
+        displayName: parsed.displayName || "Nhân viên tư vấn",
+      };
     }
   } catch {
     return null;
@@ -63,7 +113,7 @@ export async function GET() {
     user: {
       uid: `consultant:${verified.email}`,
       email: verified.email,
-      displayName: "Nhân viên tư vấn",
+      displayName: verified.displayName,
       role: "consultant",
     },
   });
@@ -77,23 +127,24 @@ export async function POST(request: Request) {
       .toLowerCase();
     const password = String(body.password || "");
 
-    if (
-      email !== DEFAULT_CONSULTANT_EMAIL ||
-      password !== DEFAULT_CONSULTANT_PASSWORD
-    ) {
+    const matched = getConsultantAccounts().find(
+      (acc) => acc.email === email && acc.password === password,
+    );
+
+    if (!matched) {
       return NextResponse.json(
         { error: "Tài khoản hoặc mật khẩu không chính xác." },
         { status: 401 },
       );
     }
 
-    const token = signEmail(email);
+    const token = signEmail(matched.email, matched.displayName);
     const response = NextResponse.json({
       authenticated: true,
       user: {
-        uid: `consultant:${email}`,
-        email,
-        displayName: "Nhân viên tư vấn",
+        uid: `consultant:${matched.email}`,
+        email: matched.email,
+        displayName: matched.displayName,
         role: "consultant",
       },
     });
