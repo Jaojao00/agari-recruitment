@@ -158,7 +158,8 @@ export default function MeKongApplications({ jobIdFilter = "lap-vo-dong-thap,tho
     { label: "TIẾP NHẬN/ ĐANG XỬ LÝ", statuses: ["NEW", "RECEIVED"] },
     { label: "ĐÃ LIÊN HỆ/ ĐÃ XỬ LÝ", statuses: ["CONTACTED", "SUPPLEMENT_DOCS", "INTERVIEW_SCHEDULED", "INTERVIEWED"] },
     { label: "CHƯA PHÙ HỢP", statuses: ["FAILED", "NO_SHOW", "CANCELLED", "EXPIRED"] },
-    { label: "ĐẠT / NHẬN VIỆC", statuses: ["PASSED", "HIRED", "WAITING_ONBOARD", "WORKING"] },
+    { label: "CHỜ NHẬN VIỆC", statuses: ["WAITING_ONBOARD"] },
+    { label: "ĐẠT / NHẬN VIỆC", statuses: ["PASSED", "HIRED", "WORKING"] },
   ];
 
   const shiftOptions = Array.from(
