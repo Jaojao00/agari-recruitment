@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "@/lib/firebase/config";
+import { useAuth } from "@/lib/auth/auth-context";
+import { getAdminRole } from "@/lib/auth/roles";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -16,6 +18,7 @@ import {
 import { Loader2 } from "lucide-react";
 
 export default function AdminLoginPage() {
+  const { refreshConsultantSession } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -27,6 +30,18 @@ export default function AdminLoginPage() {
     setError("");
 
     try {
+      if (getAdminRole(email) === "consultant") {
+        const res = await fetch("/api/admin/auth/consultant", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password }),
+        });
+        if (res.ok) {
+          await refreshConsultantSession();
+          return;
+        }
+      }
+
       await signInWithEmailAndPassword(auth, email, password);
       // AdminGuard will handle the redirect
     } catch (error) {

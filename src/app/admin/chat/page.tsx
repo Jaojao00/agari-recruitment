@@ -23,6 +23,11 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import {
+  APPLICATION_STATUS_OPTIONS,
+  getApplicationStatusMeta,
+} from "@/lib/constants/application-status";
+import { useAuth } from "@/lib/auth/auth-context";
 
 interface OnlineProfile {
   profileId: string;
@@ -106,22 +111,8 @@ const HR_QUICK_TEMPLATES = [
   "Chúc mừng bạn đã ĐẠT phỏng vấn tại kho SPX Express! Bộ phận nhân sự sẽ hướng dẫn thủ tục nhận việc cho bạn nhé.",
 ];
 
-const STATUS_OPTIONS = [
-  { value: "NEW", label: "Đang xử lý", color: "bg-blue-100 text-blue-800" },
-  { value: "CONTACTED", label: "Đã liên hệ", color: "bg-amber-100 text-amber-800" },
-  {
-    value: "INTERVIEW_SCHEDULED",
-    label: "Lịch phỏng vấn",
-    color: "bg-orange-100 text-orange-800",
-  },
-  { value: "INTERVIEWED", label: "Đã phỏng vấn", color: "bg-purple-100 text-purple-800" },
-  { value: "PASSED", label: "Đạt phỏng vấn", color: "bg-emerald-100 text-emerald-800" },
-  { value: "HIRED", label: "Đã trúng tuyển", color: "bg-green-100 text-green-800" },
-  { value: "WORKING", label: "Đã nhận việc", color: "bg-teal-100 text-teal-800" },
-  { value: "FAILED", label: "Chưa phù hợp", color: "bg-red-100 text-red-800" },
-];
-
 export default function AdminChatPage() {
+  const { isConsultant } = useAuth();
   const [threads, setThreads] = useState<ChatThreadSummary[]>([]);
   const [selectedRoomId, setSelectedRoomId] = useState<string>("");
   const [mobilePanel, setMobilePanel] = useState<"list" | "chat" | "profile">("list");
@@ -400,14 +391,10 @@ export default function AdminChatPage() {
 
   const getStatusBadge = (status?: string) => {
     if (!status) return null;
-    const found = STATUS_OPTIONS.find((s) => s.value === status);
+    const found = getApplicationStatusMeta(status);
     return (
-      <span
-        className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-          found?.color || "bg-gray-100 text-gray-700"
-        }`}
-      >
-        {found?.label || status}
+      <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${found.color}`}>
+        {found.label}
       </span>
     );
   };
@@ -644,7 +631,7 @@ export default function AdminChatPage() {
                   className="h-8 px-2.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-red-600"
                 >
                   <option value="">⚡ Đổi trạng thái hồ sơ nhanh...</option>
-                  {STATUS_OPTIONS.map((st) => (
+                  {APPLICATION_STATUS_OPTIONS.map((st) => (
                     <option key={st.value} value={st.value}>
                       Chuyển sang: {st.label}
                     </option>
@@ -1211,18 +1198,20 @@ export default function AdminChatPage() {
                         }
                         className="h-7 px-2 rounded border border-slate-300 bg-white text-[11px] font-semibold"
                       >
-                        {STATUS_OPTIONS.map((st) => (
+                        {APPLICATION_STATUS_OPTIONS.map((st) => (
                           <option key={st.value} value={st.value}>
                             {st.label}
                           </option>
                         ))}
                       </select>
-                      <Link
-                        href={`/admin/applications/${encodeURIComponent(app.id)}`}
-                        className="text-[11px] font-bold text-blue-600 hover:underline inline-flex items-center gap-0.5"
-                      >
-                        Chi tiết <ExternalLink size={11} />
-                      </Link>
+                      {!isConsultant && (
+                        <Link
+                          href={`/admin/applications/${encodeURIComponent(app.id)}`}
+                          className="text-[11px] font-bold text-blue-600 hover:underline inline-flex items-center gap-0.5"
+                        >
+                          Chi tiết <ExternalLink size={11} />
+                        </Link>
+                      )}
                     </div>
                   </div>
                 ))

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getApplicationsFromSheet } from "@/lib/google-sheets";
+import { CLOSED_APPLICATION_STATUSES } from "@/lib/constants/application-status";
 
 export async function GET(request: Request) {
   try {
@@ -18,7 +19,7 @@ export async function GET(request: Request) {
     }
 
     if (status === "ACTIVE" || status === "") {
-      const hidden = ["PASSED", "HIRED", "WORKING", "FAILED", "EXPIRED", "CANCELLED"];
+      const hidden = CLOSED_APPLICATION_STATUSES as string[];
       results = results.filter((app) => !hidden.includes(app.status || "NEW"));
     } else if (status && status !== "ALL") {
       results = results.filter((app) => app.status === status);

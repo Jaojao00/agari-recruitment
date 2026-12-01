@@ -1,5 +1,9 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { Application, ApplicationStatus } from "@/lib/firebase/models";
+import {
+  APPLICATION_STATUS_OPTIONS,
+  getApplicationStatusMeta,
+} from "@/lib/constants/application-status";
 import { Loader2, Eye, EyeOff } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -147,10 +151,10 @@ export default function MeKongApplications({ jobIdFilter = "lap-vo-dong-thap,tho
   };
 
   const tabs = [
-    { label: "TIẾP NHẬN/ ĐANG XỬ LÝ", statuses: ["NEW"] },
-    { label: "ĐÃ LIÊN HỆ/ ĐÃ XỬ LÝ", statuses: ["CONTACTED", "INTERVIEW_SCHEDULED", "INTERVIEWED"] },
-    { label: "CHƯA PHÙ HỢP", statuses: ["FAILED", "CANCELLED", "EXPIRED"] },
-    { label: "ĐÃ NHẬN VIỆC", statuses: ["PASSED", "HIRED", "WORKING"] },
+    { label: "TIẾP NHẬN/ ĐANG XỬ LÝ", statuses: ["NEW", "RECEIVED"] },
+    { label: "ĐÃ LIÊN HỆ/ ĐÃ XỬ LÝ", statuses: ["CONTACTED", "SUPPLEMENT_DOCS", "INTERVIEW_SCHEDULED", "INTERVIEWED"] },
+    { label: "CHƯA PHÙ HỢP", statuses: ["FAILED", "NO_SHOW", "CANCELLED", "EXPIRED"] },
+    { label: "ĐẠT / NHẬN VIỆC", statuses: ["PASSED", "HIRED", "WAITING_ONBOARD", "WORKING"] },
   ];
 
   const getFilteredData = (tabIndex: number) => {
@@ -163,19 +167,7 @@ export default function MeKongApplications({ jobIdFilter = "lap-vo-dong-thap,tho
   };
 
   const getStatusBadge = (status: string) => {
-    const map: Record<string, { label: string; color: string }> = {
-      NEW: { label: "Đang xử lý", color: "bg-blue-100 text-blue-800" },
-      CONTACTED: { label: "Đã liên hệ", color: "bg-yellow-100 text-yellow-800" },
-      INTERVIEW_SCHEDULED: { label: "Lịch phỏng vấn", color: "bg-orange-100 text-orange-800" },
-      INTERVIEWED: { label: "Đã phỏng vấn", color: "bg-purple-100 text-purple-800" },
-      PASSED: { label: "Đạt", color: "bg-emerald-100 text-emerald-800" },
-      FAILED: { label: "Chưa phù hợp", color: "bg-red-100 text-red-800" },
-      HIRED: { label: "Đã trúng tuyển", color: "bg-green-100 text-green-800" },
-      WORKING: { label: "Đã nhận việc", color: "bg-teal-100 text-teal-800" },
-      EXPIRED: { label: "Hết hạn", color: "bg-gray-100 text-gray-800" },
-      CANCELLED: { label: "Đã hủy", color: "bg-gray-200 text-gray-700" },
-    };
-    const mapped = map[status] || { label: status, color: "bg-gray-100 text-gray-800" };
+    const mapped = getApplicationStatusMeta(status);
     return (
       <span className={`px-2 py-1 rounded-full text-xs font-semibold ${mapped.color}`}>
         {mapped.label}
@@ -287,16 +279,11 @@ export default function MeKongApplications({ jobIdFilter = "lap-vo-dong-thap,tho
                           <SelectValue>{getStatusBadge(app.status || "NEW")}</SelectValue>
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="NEW">Đang xử lý</SelectItem>
-                          <SelectItem value="CONTACTED">Đã liên hệ</SelectItem>
-                          <SelectItem value="INTERVIEW_SCHEDULED">Lịch phỏng vấn</SelectItem>
-                          <SelectItem value="INTERVIEWED">Đã phỏng vấn</SelectItem>
-                          <SelectItem value="FAILED">Chưa phù hợp</SelectItem>
-                          <SelectItem value="PASSED">Đạt</SelectItem>
-                          <SelectItem value="HIRED">Đã trúng tuyển</SelectItem>
-                          <SelectItem value="WORKING">Đã nhận việc</SelectItem>
-                          <SelectItem value="EXPIRED">Hết hạn</SelectItem>
-                          <SelectItem value="CANCELLED">Đã hủy</SelectItem>
+                          {APPLICATION_STATUS_OPTIONS.map((opt) => (
+                            <SelectItem key={opt.value} value={opt.value}>
+                              {opt.label}
+                            </SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                     </div>
@@ -374,16 +361,11 @@ export default function MeKongApplications({ jobIdFilter = "lap-vo-dong-thap,tho
                           <SelectValue>{getStatusBadge(app.status || "NEW")}</SelectValue>
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="NEW">Đang xử lý</SelectItem>
-                          <SelectItem value="CONTACTED">Đã liên hệ</SelectItem>
-                          <SelectItem value="INTERVIEW_SCHEDULED">Lịch phỏng vấn</SelectItem>
-                          <SelectItem value="INTERVIEWED">Đã phỏng vấn</SelectItem>
-                          <SelectItem value="FAILED">Chưa phù hợp</SelectItem>
-                          <SelectItem value="PASSED">Đạt</SelectItem>
-                          <SelectItem value="HIRED">Đã trúng tuyển</SelectItem>
-                          <SelectItem value="WORKING">Đã nhận việc</SelectItem>
-                          <SelectItem value="EXPIRED">Hết hạn</SelectItem>
-                          <SelectItem value="CANCELLED">Đã hủy</SelectItem>
+                          {APPLICATION_STATUS_OPTIONS.map((opt) => (
+                            <SelectItem key={opt.value} value={opt.value}>
+                              {opt.label}
+                            </SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                     </TableCell>

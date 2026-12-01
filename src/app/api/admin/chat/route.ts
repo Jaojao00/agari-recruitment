@@ -14,19 +14,7 @@ import {
   updateApplicationInSheet,
 } from "@/lib/google-sheets";
 import { sendCandidateResultEmail } from "@/lib/email/mailer";
-
-const STATUS_LABELS: Record<string, string> = {
-  NEW: "Đang xử lý",
-  CONTACTED: "Đã liên hệ",
-  INTERVIEW_SCHEDULED: "Lịch phỏng vấn",
-  INTERVIEWED: "Đã phỏng vấn",
-  PASSED: "Đạt",
-  FAILED: "Chưa phù hợp",
-  HIRED: "Đã trúng tuyển",
-  WORKING: "Đã nhận việc",
-  EXPIRED: "Hết hạn",
-  CANCELLED: "Đã hủy",
-};
+import { getApplicationStatusLabel } from "@/lib/constants/application-status";
 
 export async function GET(request: Request) {
   try {
@@ -226,7 +214,7 @@ export async function POST(request: Request) {
         }).catch((e) => console.error("Interview email error:", e));
       }
     } else if (type === "status_update" && metadata?.status) {
-      const statusLabel = STATUS_LABELS[metadata.status] || metadata.status;
+      const statusLabel = getApplicationStatusLabel(metadata.status);
       metadata.statusLabel = statusLabel;
 
       const [allApps, profiles] = await Promise.all([

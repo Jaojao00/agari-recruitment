@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { CANDIDATE_STORAGE_KEY } from "@/components/chat/CandidateChatWidget";
 import { LiveRecruitmentStatsSection } from "@/components/social-proof/LiveRecruitmentProof";
+import { getApplicationStatusMeta } from "@/lib/constants/application-status";
 
 interface CandidateProfileForm {
   profileId?: string;
@@ -94,22 +95,6 @@ const QUICK_APPLY_JOBS: Array<{
     badge: "Vĩnh Long • Part-time • Lương tuần Thứ 6",
   },
 ];
-
-const STATUS_MAP: Record<string, { label: string; className: string }> = {
-  NEW: { label: "Đang xử lý", className: "bg-blue-100 text-blue-800 border-blue-200" },
-  CONTACTED: { label: "Đã liên hệ", className: "bg-amber-100 text-amber-800 border-amber-200" },
-  INTERVIEW_SCHEDULED: {
-    label: "Lịch phỏng vấn",
-    className: "bg-orange-100 text-orange-800 border-orange-200",
-  },
-  INTERVIEWED: { label: "Đã phỏng vấn", className: "bg-purple-100 text-purple-800 border-purple-200" },
-  PASSED: { label: "Đạt phỏng vấn", className: "bg-emerald-100 text-emerald-800 border-emerald-200" },
-  HIRED: { label: "Đã trúng tuyển", className: "bg-green-100 text-green-800 border-green-200" },
-  WORKING: { label: "Đã nhận việc", className: "bg-teal-100 text-teal-800 border-teal-200" },
-  FAILED: { label: "Chưa phù hợp", className: "bg-red-100 text-red-800 border-red-200" },
-  EXPIRED: { label: "Hết hạn", className: "bg-gray-100 text-gray-700 border-gray-200" },
-  CANCELLED: { label: "Đã hủy", className: "bg-gray-100 text-gray-700 border-gray-200" },
-};
 
 export default function OnlineProfilePage() {
   const [lookupInput, setLookupInput] = useState("");
@@ -675,10 +660,7 @@ export default function OnlineProfilePage() {
                   </div>
                 ) : (
                   applications.map((app) => {
-                    const st = STATUS_MAP[app.status] || {
-                      label: app.status,
-                      className: "bg-gray-100 text-gray-800 border-gray-200",
-                    };
+                    const st = getApplicationStatusMeta(app.status);
                     return (
                       <div
                         key={app.id}
@@ -689,7 +671,7 @@ export default function OnlineProfilePage() {
                             {app.applicationId}
                           </span>
                           <span
-                            className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${st.className}`}
+                            className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${st.color} ${st.borderColor}`}
                           >
                             {st.label}
                           </span>

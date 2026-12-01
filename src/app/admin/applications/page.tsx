@@ -21,6 +21,11 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Application, ApplicationStatus } from "@/lib/firebase/models";
+import {
+  APPLICATION_STATUS_OPTIONS,
+  CLOSED_APPLICATION_STATUSES,
+  getApplicationStatusMeta,
+} from "@/lib/constants/application-status";
 import { useDebounce } from "@/lib/utils"; // I'll need to create this hook
 import { Eye, EyeOff, Loader2, Search } from "lucide-react";
 import MeKongApplications from "./MeKongApplications";
@@ -86,31 +91,7 @@ function ApplicationsContent() {
   }, [fetchApplications]);
 
   const getStatusBadge = (status: string) => {
-    const map: Record<string, { label: string; color: string }> = {
-      NEW: { label: "Đang xử lý", color: "bg-blue-100 text-blue-800" },
-      CONTACTED: {
-        label: "Đã liên hệ",
-        color: "bg-yellow-100 text-yellow-800",
-      },
-      INTERVIEW_SCHEDULED: {
-        label: "Lịch phỏng vấn",
-        color: "bg-orange-100 text-orange-800",
-      },
-      INTERVIEWED: {
-        label: "Đã phỏng vấn",
-        color: "bg-purple-100 text-purple-800",
-      },
-      PASSED: { label: "Đạt", color: "bg-emerald-100 text-emerald-800" },
-      FAILED: { label: "Chưa phù hợp", color: "bg-red-100 text-red-800" },
-      HIRED: { label: "Đã trúng tuyển", color: "bg-green-100 text-green-800" },
-      WORKING: { label: "Đã nhận việc", color: "bg-teal-100 text-teal-800" },
-      EXPIRED: { label: "Hết hạn", color: "bg-gray-100 text-gray-800" },
-      CANCELLED: { label: "Đã hủy", color: "bg-gray-200 text-gray-700" },
-    };
-    const mapped = map[status] || {
-      label: status,
-      color: "bg-gray-100 text-gray-800",
-    };
+    const mapped = getApplicationStatusMeta(status);
     return (
       <span
         className={`px-2 py-1 rounded-full text-xs font-semibold ${mapped.color}`}
@@ -141,7 +122,10 @@ function ApplicationsContent() {
       );
       if (!response.ok) throw new Error("Không thể cập nhật trạng thái");
       setData((current) => {
-        if (statusFilter === "ACTIVE" && ["PASSED", "HIRED", "WORKING", "FAILED", "EXPIRED", "CANCELLED"].includes(status)) {
+        if (
+          statusFilter === "ACTIVE" &&
+          CLOSED_APPLICATION_STATUSES.includes(status)
+        ) {
           return current.filter((item) => item.id !== application.id);
         }
         return current.map((item) =>
@@ -199,18 +183,11 @@ function ApplicationsContent() {
             <SelectContent>
               <SelectItem value="ACTIVE">Đang mở (Cần xử lý)</SelectItem>
               <SelectItem value="ALL">Tất cả trạng thái</SelectItem>
-              <SelectItem value="NEW">Đang xử lý</SelectItem>
-              <SelectItem value="CONTACTED">Đã liên hệ</SelectItem>
-              <SelectItem value="INTERVIEW_SCHEDULED">
-                Lịch phỏng vấn
-              </SelectItem>
-              <SelectItem value="INTERVIEWED">Đã phỏng vấn</SelectItem>
-              <SelectItem value="PASSED">Đạt</SelectItem>
-              <SelectItem value="FAILED">Chưa phù hợp</SelectItem>
-              <SelectItem value="HIRED">Đã trúng tuyển</SelectItem>
-              <SelectItem value="WORKING">Đã nhận việc</SelectItem>
-              <SelectItem value="EXPIRED">Hết hạn</SelectItem>
-              <SelectItem value="CANCELLED">Đã hủy</SelectItem>
+              {APPLICATION_STATUS_OPTIONS.map((opt) => (
+                <SelectItem key={opt.value} value={opt.value}>
+                  {opt.label}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
         </div>
@@ -315,20 +292,11 @@ function ApplicationsContent() {
                         <SelectValue>{getStatusBadge(app.status)}</SelectValue>
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="NEW">Đang xử lý</SelectItem>
-                        <SelectItem value="CONTACTED">Đã liên hệ</SelectItem>
-                        <SelectItem value="FAILED">Chưa phù hợp</SelectItem>
-                        <SelectItem value="INTERVIEW_SCHEDULED">
-                          Lịch phỏng vấn
-                        </SelectItem>
-                        <SelectItem value="INTERVIEWED">
-                          Đã phỏng vấn
-                        </SelectItem>
-                        <SelectItem value="PASSED">Đạt</SelectItem>
-                        <SelectItem value="HIRED">Đã trúng tuyển</SelectItem>
-                        <SelectItem value="WORKING">Đã nhận việc</SelectItem>
-                        <SelectItem value="EXPIRED">Hết hạn</SelectItem>
-                        <SelectItem value="CANCELLED">Đã hủy</SelectItem>
+                        {APPLICATION_STATUS_OPTIONS.map((opt) => (
+                          <SelectItem key={opt.value} value={opt.value}>
+                            {opt.label}
+                          </SelectItem>
+                        ))}
                       </SelectContent>
                     </Select>
                   </TableCell>

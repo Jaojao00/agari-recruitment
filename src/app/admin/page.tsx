@@ -105,11 +105,11 @@ export default async function AdminDashboard() {
   const applications = await getApplicationsFromSheet();
 
   const total = applications.length;
-  const newApps = applications.filter(
-    (a: DashboardApplication) => a.status === "NEW",
+  const newApps = applications.filter((a: DashboardApplication) =>
+    ["NEW", "RECEIVED"].includes(a.status || "NEW"),
   ).length;
-  const contacted = applications.filter(
-    (a: DashboardApplication) => a.status === "CONTACTED",
+  const contacted = applications.filter((a: DashboardApplication) =>
+    ["CONTACTED", "SUPPLEMENT_DOCS"].includes(a.status || ""),
   ).length;
   const interviewed = applications.filter(
     (a: DashboardApplication) => a.status === "INTERVIEWED",
@@ -117,8 +117,8 @@ export default async function AdminDashboard() {
   const passed = applications.filter(
     (a: DashboardApplication) => a.status === "PASSED",
   ).length;
-  const hired = applications.filter(
-    (a: DashboardApplication) => a.status === "HIRED",
+  const hired = applications.filter((a: DashboardApplication) =>
+    ["HIRED", "WAITING_ONBOARD", "WORKING"].includes(a.status || ""),
   ).length;
   const expired = applications.filter(
     (a: DashboardApplication) => a.status === "EXPIRED",
@@ -255,10 +255,11 @@ export default async function AdminDashboard() {
             total={total}
             label="hồ sơ"
             data={[
-              { label: "Mới", value: newApps, color: "#3B82F6" }, // Blue
-              { label: "Đã liên hệ", value: contacted, color: "#F97316" }, // Orange
+              { label: "Mới / Đã nhận", value: newApps, color: "#3B82F6" }, // Blue
+              { label: "Đã liên hệ / Bổ sung", value: contacted, color: "#F97316" }, // Orange
               { label: "Đã phỏng vấn", value: interviewed, color: "#8B5CF6" }, // Purple
               { label: "Đạt", value: passed, color: "#10B981" }, // Green
+              { label: "Chờ / Đã nhận việc", value: hired, color: "#6366F1" }, // Indigo
             ]}
           />
         </div>

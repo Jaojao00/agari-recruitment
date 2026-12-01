@@ -1,20 +1,8 @@
 import nodemailer from "nodemailer";
+import { getApplicationStatusMeta } from "@/lib/constants/application-status";
 
 export const HR_EMAIL =
   process.env.HR_NOTIFICATION_EMAIL?.trim() || "tainguyenhr.dev@gmail.com";
-
-const STATUS_VI: Record<string, string> = {
-  NEW: "Đang xử lý",
-  CONTACTED: "Đã liên hệ",
-  INTERVIEW_SCHEDULED: "Lịch hẹn phỏng vấn",
-  INTERVIEWED: "Đã phỏng vấn",
-  PASSED: "ĐẠT PHỎNG VẤN",
-  HIRED: "ĐÃ TRÚNG TUYỂN",
-  WORKING: "ĐÃ NHẬN VIỆC",
-  FAILED: "Chưa phù hợp",
-  EXPIRED: "Hết hạn",
-  CANCELLED: "Đã hủy",
-};
 
 function getSmtpTransporter() {
   const user = process.env.GMAIL_USER?.trim() || HR_EMAIL;
@@ -237,11 +225,13 @@ export async function sendCandidateResultEmail(params: {
   const email = params.candidateEmail?.trim();
   if (!email || !email.includes("@")) return false;
 
-  const statusLabel = STATUS_VI[params.status] || params.status;
+  const statusMeta = getApplicationStatusMeta(params.status);
+  const statusLabel = statusMeta.emailLabel || statusMeta.label;
   const isInterview = params.status === "INTERVIEW_SCHEDULED";
   const isPassed =
     params.status === "PASSED" ||
     params.status === "HIRED" ||
+    params.status === "WAITING_ONBOARD" ||
     params.status === "WORKING";
 
   const subject = isInterview

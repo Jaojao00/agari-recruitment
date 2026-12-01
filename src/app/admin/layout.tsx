@@ -28,9 +28,9 @@ function AdminSidebar({
   unreadChatCount: number;
 }) {
   const pathname = usePathname();
-  const { logout, user } = useAuth();
+  const { logout, user, isConsultant } = useAuth();
 
-  const navItems = [
+  const allNavItems = [
     { name: "Dashboard", path: "/admin", icon: <LayoutDashboard size={20} /> },
     {
       name: "Chat Online & Hồ sơ",
@@ -100,6 +100,10 @@ function AdminSidebar({
       icon: <MapPin size={20} />,
     },
   ];
+
+  const navItems = isConsultant
+    ? allNavItems.filter((item) => item.path === "/admin/chat")
+    : allNavItems;
 
   return (
     <div
@@ -171,7 +175,9 @@ function AdminSidebar({
               >
                 {user?.email}
               </div>
-              <div className="text-xs text-slate-500">Quản trị viên</div>
+              <div className="text-xs text-slate-500">
+                {isConsultant ? "Nhân viên tư vấn" : "Quản trị viên"}
+              </div>
             </div>
           </div>
           <button
@@ -196,7 +202,7 @@ function AdminHeader({
   toggleSidebar: () => void;
   unreadChatCount: number;
 }) {
-  const { user } = useAuth();
+  const { user, isConsultant, logout } = useAuth();
   const [currentDate, setCurrentDate] = useState("");
 
   useEffect(() => {
@@ -288,13 +294,25 @@ function AdminHeader({
         <div className="w-9 h-9 rounded-full bg-white text-[#D90000] flex items-center justify-center font-bold shadow-md ring-2 ring-white/20">
           {user?.email?.charAt(0).toUpperCase()}
         </div>
+
+        {isConsultant && (
+          <button
+            type="button"
+            onClick={logout}
+            title="Đăng xuất"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-black/20 hover:bg-black/35 text-white text-xs font-bold transition-colors"
+          >
+            <LogOut size={15} />
+            <span className="hidden sm:inline">Đăng xuất</span>
+          </button>
+        )}
       </div>
     </header>
   );
 }
 
 function AdminGuard({ children }: { children: React.ReactNode }) {
-  const { user, loading } = useAuth();
+  const { user, isConsultant, loading } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
 
@@ -336,20 +354,22 @@ function AdminGuard({ children }: { children: React.ReactNode }) {
   }, [fetchUnreadSummary]);
 
   useEffect(() => {
-    if (window.innerWidth < 768) {
+    if (isConsultant || window.innerWidth < 768) {
       setIsSidebarOpen(false);
     }
-  }, [pathname]);
+  }, [pathname, isConsultant]);
 
   useEffect(() => {
     if (!loading) {
       if (!user && pathname !== "/admin/login") {
         router.push("/admin/login");
       } else if (user && pathname === "/admin/login") {
-        router.push("/admin");
+        router.push(isConsultant ? "/admin/chat" : "/admin");
+      } else if (user && isConsultant && pathname !== "/admin/chat") {
+        router.replace("/admin/chat");
       }
     }
-  }, [user, loading, router, pathname]);
+  }, [user, isConsultant, loading, router, pathname]);
 
   if (loading) {
     return (
@@ -364,6 +384,7 @@ function AdminGuard({ children }: { children: React.ReactNode }) {
 
   if (!user && pathname !== "/admin/login") return null;
   if (user && pathname === "/admin/login") return null;
+  if (user && isConsultant && pathname !== "/admin/chat") return null;
 
   if (pathname === "/admin/login") {
     return <>{children}</>;
@@ -386,11 +407,12 @@ function AdminGuard({ children }: { children: React.ReactNode }) {
           toggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)}
           unreadChatCount={unreadChatCount}
         />
-        <main className="flex-1 overflow-auto p-3 pb-20 md:p-8">
+        <main className={`flex-1 overflow-auto p-3 md:p-8 ${isConsultant ? "pb-3" : "pb-20"}`}>
           <div className="w-full">{children}</div>
         </main>
 
         {/* Mobile Bottom Navigation Bar */}
+        {!isConsultant && (
         <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] grid grid-cols-5 h-15">
           <Link
             href="/admin"
@@ -444,6 +466,7 @@ function AdminGuard({ children }: { children: React.ReactNode }) {
             <span>Menu</span>
           </button>
         </nav>
+        )}
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 import { google } from "googleapis";
 import { getApplicationsFromSheet } from "./index";
+import { getApplicationStatusLabel } from "@/lib/constants/application-status";
 
 const SCOPES = ["https://www.googleapis.com/auth/spreadsheets"];
 
@@ -671,19 +672,6 @@ export async function markRoomMessagesRead(
   }
 }
 
-const STATUS_LABELS: Record<string, string> = {
-  NEW: "Đang xử lý",
-  CONTACTED: "Đã liên hệ",
-  INTERVIEW_SCHEDULED: "Lịch phỏng vấn",
-  INTERVIEWED: "Đã phỏng vấn",
-  PASSED: "Đạt phỏng vấn",
-  FAILED: "Chưa phù hợp",
-  HIRED: "Đã trúng tuyển",
-  WORKING: "Đã nhận việc",
-  EXPIRED: "Hết hạn",
-  CANCELLED: "Đã hủy",
-};
-
 function normalizeVi(str: string): string {
   return String(str || "")
     .normalize("NFD")
@@ -745,7 +733,7 @@ export async function generateSmartAutoReply(params: {
     });
     if (applications.length > 0) {
       const lines = applications.slice(0, 3).map((app) => {
-        const st = STATUS_LABELS[app.status || "NEW"] || app.status;
+        const st = getApplicationStatusLabel(app.status || "NEW");
         return `• Mã ${app.applicationId}: ${app.jobTitle || "Nhân viên kho"} (${app.preferredLocation || "Đang cập nhật"}) ➜ Trạng thái: [${st}]`;
       });
       return `Chào ${params.candidateName}, hệ thống AGARI tìm thấy ${applications.length} hồ sơ ứng tuyển với SĐT ${params.candidatePhone}:\n${lines.join("\n")}\n\nNhân sự phụ trách sẽ phản hồi trực tiếp cho bạn ngay tại khung chat này nhé!`;

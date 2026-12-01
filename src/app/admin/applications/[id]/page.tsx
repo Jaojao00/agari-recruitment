@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useParams } from "next/navigation";
 import { Application, DateValue } from "@/lib/firebase/models";
+import { APPLICATION_STATUS_OPTIONS } from "@/lib/constants/application-status";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -264,23 +265,16 @@ export default function ApplicationDetailPage() {
                     <SelectValue placeholder="Chọn trạng thái" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="NEW">Mới đăng ký</SelectItem>
-                    <SelectItem value="CONTACTED">Đã liên hệ</SelectItem>
-                    <SelectItem value="INTERVIEW_SCHEDULED">
-                      Đã đặt lịch phỏng vấn
-                    </SelectItem>
-                    <SelectItem value="INTERVIEWED">Đã phỏng vấn</SelectItem>
-                    <SelectItem value="PASSED">Đạt</SelectItem>
-                    <SelectItem value="FAILED">Không đạt</SelectItem>
-                    <SelectItem value="HIRED">Đã trúng tuyển</SelectItem>
-                    <SelectItem value="WORKING">Đã nhận việc</SelectItem>
-                    <SelectItem value="EXPIRED">Hết hạn</SelectItem>
-                    <SelectItem value="CANCELLED">Đã hủy</SelectItem>
+                    {APPLICATION_STATUS_OPTIONS.map((opt) => (
+                      <SelectItem key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </div>
 
-              {status === "HIRED" || hiredAt ? (
+              {["HIRED", "WAITING_ONBOARD", "WORKING"].includes(status) || hiredAt ? (
                 <div className="space-y-2 p-3 bg-green-50 border border-green-200 rounded-md">
                   <Label className="text-green-800">Ngày trúng tuyển *</Label>
                   <Input

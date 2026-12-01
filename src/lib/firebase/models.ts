@@ -1,12 +1,16 @@
 export type ApplicationStatus =
   | "NEW"
+  | "RECEIVED"
   | "CONTACTED"
+  | "SUPPLEMENT_DOCS"
   | "INTERVIEW_SCHEDULED"
   | "INTERVIEWED"
   | "PASSED"
-  | "FAILED"
   | "HIRED"
+  | "WAITING_ONBOARD"
   | "WORKING"
+  | "FAILED"
+  | "NO_SHOW"
   | "EXPIRED"
   | "CANCELLED";
 

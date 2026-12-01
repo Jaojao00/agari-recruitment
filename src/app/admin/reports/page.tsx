@@ -9,6 +9,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
+import { APPLICATION_STATUS_OPTIONS } from "@/lib/constants/application-status";
 
 export default function ReportsPage() {
   const [status, setStatus] = useState("ALL");
@@ -40,18 +41,11 @@ export default function ReportsPage() {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="ALL">Tất cả trạng thái</SelectItem>
-                <SelectItem value="NEW">Mới đăng ký</SelectItem>
-                <SelectItem value="CONTACTED">Đã liên hệ</SelectItem>
-                <SelectItem value="INTERVIEW_SCHEDULED">
-                  Đã đặt lịch phỏng vấn
-                </SelectItem>
-                <SelectItem value="INTERVIEWED">Đã phỏng vấn</SelectItem>
-                <SelectItem value="PASSED">Đạt</SelectItem>
-                <SelectItem value="FAILED">Không đạt</SelectItem>
-                <SelectItem value="HIRED">Đã trúng tuyển</SelectItem>
-                <SelectItem value="WORKING">Đã nhận việc</SelectItem>
-                <SelectItem value="EXPIRED">Hết hạn</SelectItem>
-                <SelectItem value="CANCELLED">Đã hủy</SelectItem>
+                {APPLICATION_STATUS_OPTIONS.map((opt) => (
+                  <SelectItem key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
