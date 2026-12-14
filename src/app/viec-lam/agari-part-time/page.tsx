@@ -15,11 +15,11 @@ import {
 import { Button } from "@/components/ui/button";
 
 const shifts = [
-  ["06:00 - 15:00", "230.000 VNĐ/ca"],
-  ["13:00 - 22:00", "230.000 VNĐ/ca"],
-  ["22:00 - 06:00 · Ca đêm", "280.000 VNĐ/ca"],
-  ["18:00 - 22:00 · 4 tiếng", "125.000 VNĐ/ca"],
-  ["06:00 - 11:00 · 5 tiếng", "155.000 VNĐ/ca"],
+  ["Ca 1 (06:00 – 15:00)", "230.000 VNĐ/ca"],
+  ["Ca 2 (13:00 – 22:00)", "230.000 VNĐ/ca"],
+  ["Ca 3 (22:00 – 06:00)", "280.000 VNĐ/ca"],
+  ["Ca 4 (18:00 – 22:00) · Ca ngắn 4 tiếng", "125.000 VNĐ/ca"],
+  ["Ca 5 (06:00 – 11:00) · Ca ngắn 5 tiếng", "155.000 VNĐ/ca"],
 ];
 
 export default function AgariPartTimePage() {
@@ -114,7 +114,7 @@ export default function AgariPartTimePage() {
                     className="flex items-center justify-between gap-3 rounded-xl border border-red-100 bg-red-50 p-4"
                   >
                     <span className="text-sm font-semibold text-slate-700">
-                      Ca {time}
+                      {time}
                     </span>
                     <span className="whitespace-nowrap font-black text-red-700">
                       {pay}

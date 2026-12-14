@@ -691,7 +691,7 @@ function buildAreaPickerPrompt(candidateName: string, topicHint?: string): strin
     `${intro}\n\n` +
     `1️⃣ Tech Link Q.7 (KCX Tân Thuận, TP.HCM – 300k–500k/ca, bao cơm, lương tuần Thứ 6)\n` +
     `2️⃣ TP.HCM SPX (Q. Bình Tân, Q. Tân Phú & 19 Hub – 10.5M–12.5M/tháng)\n` +
-    `3️⃣ Vĩnh Long Part-time (SW SOC KCN Bình Minh – 125k–300k/ca, đăng ký lịch tuần)\n\n` +
+    `3️⃣ Vĩnh Long Part-time (SW SOC KCN Bình Minh – 125k–280k/ca, đăng ký lịch tuần)\n\n` +
     `ℹ️ Lưu ý: Các khu vực Cần Thơ, Sóc Trăng, Đồng Tháp và Vĩnh Long Full-time hiện đang tạm ngưng tuyển (đã đủ chỉ tiêu).\n` +
     `👉 Hãy bấm nút khu vực bên dưới hoặc nhắn tên khu vực bạn quan tâm nhé!`
   );
@@ -814,7 +814,7 @@ export async function generateSmartAutoReply(params: {
       `\n🔥 Hiện AGARI đang tuyển gấp & đi làm ngay tại các khu vực sau:\n` +
       `1️⃣ Tech Link Q.7 (KCX Tân Thuận, TP.HCM): 300k–500k/ca, bao cơm, lương tuần Thứ 6.\n` +
       `2️⃣ TP.HCM SPX (Bình Tân, Tân Phú & 19 Hub): 10.5M – 12.5M/tháng, đóng đủ BHXH.\n` +
-      `3️⃣ Vĩnh Long Part-time (KCN Bình Minh): 125k – 300k/ca, đăng ký lịch tuần.\n\n` +
+      `3️⃣ Vĩnh Long Part-time (KCN Bình Minh): 125k – 280k/ca, đăng ký lịch tuần.\n\n` +
       `👉 Bạn có muốn tìm hiểu khu vực nào trong 3 vị trí trên không? Hoặc nhắn Zalo HR: 0586.482.344 (Gặp Tài) để được lưu thông tin khi Sóc Trăng mở đợt mới nhé!`
     );
   }
@@ -825,7 +825,7 @@ export async function generateSmartAutoReply(params: {
     return (
       `⚠️ Chào ${params.candidateName}, khu vực **Cần Thơ (Long Thới & Thốt Nốt)** hiện đã tuyển đủ chỉ tiêu và đang **tạm ngưng nhận hồ sơ mới**.\n` +
       ageNote +
-      `\n🔥 Nếu bạn ở gần khu vực **KCN Bình Minh, Vĩnh Long** (chỉ qua cầu Cần Thơ), AGARI đang mở tuyển **Part-time linh hoạt (125k – 300k/ca, trả lương Thứ 6 hàng tuần)**!\n` +
+      `\n🔥 Nếu bạn ở gần khu vực **KCN Bình Minh, Vĩnh Long** (chỉ qua cầu Cần Thơ), AGARI đang mở tuyển **Part-time linh hoạt (125k – 280k/ca, trả lương Thứ 6 hàng tuần)**!\n` +
       `👉 Đăng ký Part-time Vĩnh Long: https://agari-recruitment.vercel.app/ung-tuyen?job=agari-part-time\n` +
       `🔥 Hoặc tham khảo các dự án đang tuyển gấp tại TP.HCM: **Tech Link Q.7 (300k–500k/ca, bao cơm)** & **SPX TP.HCM (10.5M–12.5M/tháng)**.\n` +
       `📞 Zalo HR: 0586.482.344 (Gặp Tài)`
@@ -838,12 +838,12 @@ export async function generateSmartAutoReply(params: {
     return (
       `🔥 THÔNG TIN TUYỂN DỤNG TẠI KHO SPX – SW SOC KCN BÌNH MINH, VĨNH LONG:\n` +
       ageNote +
-      `\n✅ ĐANG MỞ TUYỂN: PART-TIME / THỜI VỤ LINH HOẠT (125.000 – 300.000 VNĐ/ca • Trả lương Thứ 6 hàng tuần):\n` +
-      `• Ca 1 (06:00 – 15:00): 250.000đ/ca\n` +
-      `• Ca 2 (13:00 – 22:00): 250.000đ/ca\n` +
-      `• Ca 3 đêm (22:00 – 06:00): 300.000đ/ca\n` +
-      `• Ca 4 ngắn 4h (18:00 – 22:00): 125.000đ/ca\n` +
-      `• Ca 5 ngắn 5h (06:00 – 11:00): 155.000đ/ca\n` +
+      `\n✅ ĐANG MỞ TUYỂN: PART-TIME / THỜI VỤ LINH HOẠT (125.000 – 280.000 VNĐ/ca • Trả lương Thứ 6 hàng tuần):\n` +
+      `• Ca 1 (06:00 – 15:00): 230.000 VNĐ/ca\n` +
+      `• Ca 2 (13:00 – 22:00): 230.000 VNĐ/ca\n` +
+      `• Ca 3 (22:00 – 06:00): 280.000 VNĐ/ca\n` +
+      `• Ca 4 (18:00 – 22:00): 125.000 VNĐ/ca (Ca ngắn 4 tiếng)\n` +
+      `• Ca 5 (06:00 – 11:00): 155.000 VNĐ/ca (Ca ngắn 5 tiếng)\n` +
       `⚠️ Lưu ý: Vị trí Full-time BPO tại Vĩnh Long hiện tạm ngưng tuyển do đã đủ chỉ tiêu.\n\n` +
       `📍 Địa chỉ: Lô 01, kho số A01, KCN Bình Minh, Ấp Mỹ Lợi, Xã Mỹ Hòa, Vĩnh Long.\n` +
       `🪪 Yêu cầu: Nam/Nữ 18 – 35 tuổi, có CCCD gốc & VNeID Mức 2 (không cần kinh nghiệm).\n` +

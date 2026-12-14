@@ -89,7 +89,7 @@ const QUICK_APPLY_JOBS: Array<{
   {
     jobId: "agari-part-time",
     title: "Nhân viên kho Part-time (Thời vụ)",
-    salary: "125.000 - 300.000 VNĐ/ca",
+    salary: "125.000 - 280.000 VNĐ/ca",
     location: "SW SOC - KCN BÌNH MINH VINH LONG",
     schedule: "Ca 1: 06:00 - 15:00",
     badge: "Vĩnh Long • Part-time • Lương tuần Thứ 6",

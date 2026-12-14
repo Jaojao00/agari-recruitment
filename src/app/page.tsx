@@ -348,7 +348,7 @@ export default function HomePage() {
                     </div>
                     <div className="flex flex-wrap gap-2 text-xs sm:text-sm">
                       <span className="rounded-md bg-red-50 px-3 py-1.5 font-semibold text-red-700">
-                        125.000 – 300.000 VNĐ/ca
+                        125.000 – 280.000 VNĐ/ca
                       </span>
                       <span className="rounded-md bg-gray-100 px-3 py-1.5 text-gray-700">
                         Đăng ký lịch tuần
