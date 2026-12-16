@@ -218,6 +218,75 @@ export default function HomePage() {
               </div>
             </article>
 
+            {/* Card 2: Kho phân loại Bến Cát, Bình Dương */}
+            <article className="overflow-hidden rounded-2xl border-2 border-amber-400 bg-gradient-to-r from-amber-50/40 via-white to-red-50/30 shadow-md transition hover:-translate-y-0.5 hover:shadow-xl">
+              <div className="grid md:grid-cols-[200px_1fr] md:items-stretch">
+                <div className="flex min-h-32 md:min-h-full items-center justify-center bg-[#b80000] p-6 text-center text-white">
+                  <div>
+                    <p className="text-2xl font-black italic tracking-tight">
+                      BẾN CÁT
+                    </p>
+                    <p className="mt-1.5 text-xs font-bold uppercase tracking-[0.18em] text-yellow-300">
+                      Bình Dương
+                    </p>
+                    <div className="mx-auto mt-3 h-1 w-12 bg-yellow-400" />
+                  </div>
+                </div>
+                <div className="p-5 md:p-7 flex flex-col md:flex-row md:items-center gap-5 justify-between">
+                  <div className="space-y-3">
+                    <div>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <p className="text-xs font-bold uppercase tracking-[0.16em] text-red-700">
+                          Kho phân loại · TP. Bến Cát, Bình Dương
+                        </p>
+                        <span className="rounded-full bg-red-600 px-2.5 py-0.5 text-[11px] font-black uppercase text-white animate-pulse">
+                          🔥 Tuyển gấp • Lương Thứ 3 & Thứ 5
+                        </span>
+                      </div>
+                      <h3 className="mt-1 text-lg sm:text-xl font-bold text-gray-900">
+                        Nhân sự Kho phân loại – Bến Cát, Bình Dương (Đi làm ngay)
+                      </h3>
+                      <p className="mt-1 text-xs font-semibold text-emerald-700">
+                        ⚡ 8 khung ca sáng – chiều – đêm có phụ cấp (140k–440k + PC đến 30k) • Trả lương Thứ 3 & Thứ 5 hàng tuần
+                      </p>
+                      <p className="mt-1 text-xs sm:text-sm text-gray-500">
+                        Số 8, Đường D6, Phường Hòa Lợi, TP. Bến Cát, Bình Dương (Đối diện công ty KAHONG)
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap gap-2 text-xs sm:text-sm">
+                      <span className="rounded-md bg-red-100 px-3 py-1.5 font-bold text-red-800">
+                        155.000 – 470.000 VNĐ/ca
+                      </span>
+                      <span className="rounded-md bg-yellow-100 px-3 py-1.5 font-semibold text-yellow-900">
+                        Lương Thứ 3 & Thứ 5
+                      </span>
+                      <span className="rounded-md bg-blue-100 px-3 py-1.5 font-semibold text-blue-800">
+                        8 khung ca có phụ cấp
+                      </span>
+                    </div>
+                  </div>
+                  <div className="mt-2 md:mt-0 md:shrink-0 md:border-l md:border-amber-100 md:pl-6 flex flex-col sm:flex-row md:flex-col lg:flex-row gap-2.5 items-center">
+                    <Link href="/viec-lam/ben-cat-binh-duong" className="w-full">
+                      <Button
+                        variant="outline"
+                        className="w-full border-gray-300 font-bold text-gray-700 hover:bg-gray-50 md:min-w-[130px]"
+                      >
+                        XEM CHI TIẾT
+                      </Button>
+                    </Link>
+                    <Link
+                      href="/ung-tuyen?job=ben-cat-binh-duong"
+                      className="w-full"
+                    >
+                      <Button className="w-full bg-red-700 font-bold text-white hover:bg-red-800 md:min-w-[130px]">
+                        ỨNG TUYỂN
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </article>
+
             {/* Card HCM 1: Quận Bình Tân, TP.HCM */}
             <article className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg">
               <div className="grid md:grid-cols-[200px_1fr] md:items-stretch">

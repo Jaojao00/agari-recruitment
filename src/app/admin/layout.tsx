@@ -80,6 +80,12 @@ function AdminSidebar({
       isSub: true,
     },
     {
+      name: "Mục Bến Cát (Bình Dương)",
+      path: "/admin/applications?jobId=ben-cat-binh-duong",
+      icon: <Users size={20} />,
+      isSub: true,
+    },
+    {
       name: "Mục KV TP.HCM",
       path: "/admin/applications?jobId=hcm-fulltime,hcm-binh-tan,hcm-tan-phu,tech-link-quan-7",
       icon: <Users size={20} />,

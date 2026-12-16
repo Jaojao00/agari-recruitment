@@ -689,8 +689,9 @@ function buildAreaPickerPrompt(candidateName: string, topicHint?: string): strin
 
   return (
     `${intro}\n\n` +
-    `1️⃣ Vĩnh Long Part-time (SW SOC KCN Bình Minh – 125k–280k/ca, đăng ký lịch tuần)\n` +
-    `2️⃣ TP.HCM SPX (Q. Bình Tân, Q. Tân Phú & 19 Hub – 10.5M–12.5M/tháng)\n\n` +
+    `1️⃣ Vĩnh Long Part-time (SW SOC KCN Bình Minh – 125k–280k/ca, lương Thứ 6)\n` +
+    `2️⃣ Bến Cát, Bình Dương (Kho phân loại P. Hòa Lợi – 155k–470k/ca, lương Thứ 3 & Thứ 5)\n` +
+    `3️⃣ TP.HCM SPX (Q. Bình Tân, Q. Tân Phú & 19 Hub – 10.5M–12.5M/tháng)\n\n` +
     `ℹ️ Lưu ý: Các khu vực Tech Link Q.7, Cần Thơ, Sóc Trăng, Đồng Tháp và Vĩnh Long Full-time hiện đang tạm ngưng tuyển (đã đủ chỉ tiêu).\n` +
     `👉 Hãy bấm nút khu vực bên dưới hoặc nhắn tên khu vực bạn quan tâm nhé!`
   );
@@ -767,6 +768,13 @@ export async function generateSmartAutoReply(params: {
     norm.includes("sw soc") ||
     norm.includes("my hoa");
 
+  const isBenCat =
+    norm.includes("ben cat") ||
+    norm.includes("binh duong") ||
+    norm.includes("hoa loi") ||
+    norm.includes("kahong") ||
+    norm.includes("duong d6");
+
   const isHcmSpx =
     !isTechLink &&
     (norm.includes("tp.hcm") ||
@@ -783,6 +791,25 @@ export async function generateSmartAutoReply(params: {
     norm.includes("cao lanh") ||
     norm.includes("lap vo") ||
     norm.includes("sa dec");
+
+  // 1a-bis. BẾN CÁT, BÌNH DƯƠNG (ĐANG TUYỂN GẤP)
+  if (isBenCat) {
+    const ageNote = buildAgeFeedback(norm, 35);
+    return (
+      `🔥 THÔNG TIN TUYỂN GẤP KHO PHÂN LOẠI – BẾN CÁT, BÌNH DƯƠNG (ĐI LÀM NGAY):\n` +
+      ageNote +
+      `\n💰 THU NHẬP & 8 KHUNG CA LINH HOẠT (Nhận lương Thứ 3 & Thứ 5 hàng tuần qua ngân hàng):\n` +
+      `• 06:00 – 11:00: 170.000đ/ca\n` +
+      `• 06:00 – 15:00: 250.000đ + 25.000đ PC | 13:00 – 22:00: 265.000đ + 25.000đ PC\n` +
+      `• 15:00 – 20:00: 170.000đ + 20.000đ PC | 18:00 – 22:00: 140.000đ + 15.000đ PC\n` +
+      `• 18:00 – 06:00: 440.000đ + 30.000đ PC | 20:00 – 05:00: 340.000đ + 20.000đ PC | 22:00 – 06:00: 300.000đ + 15.000đ PC\n\n` +
+      `📦 Công việc: Lên/xuống hàng nhẹ nhàng, sàn đổ tải, phân loại & chốt hàng theo tuyến (hướng dẫn từ A–Z).\n` +
+      `🪪 Yêu cầu: Nam/Nữ 18–35 tuổi, có CCCD gốc & VNeID Mức 2.\n` +
+      `📍 Địa chỉ: Số 8, Đường D6, P. Hòa Lợi, TP. Bến Cát, Bình Dương (Đối diện KAHONG).\n` +
+      `👉 Nộp hồ sơ nhanh: https://agari-recruitment.vercel.app/ung-tuyen?job=ben-cat-binh-duong\n` +
+      `📞 Zalo hỗ trợ: 0586.482.344 (Gặp Tài Nguyễn)`
+    );
+  }
 
   // 1a. TECH LINK Q.7 (TẠM NGƯNG TUYỂN)
   if (isTechLink) {

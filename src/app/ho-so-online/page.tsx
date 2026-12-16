@@ -68,6 +68,15 @@ const QUICK_APPLY_JOBS: Array<{
     badge: "Vĩnh Long • Part-time • Lương tuần Thứ 6",
   },
   {
+    jobId: "ben-cat-binh-duong",
+    title: "Nhân sự Kho phân loại – Bến Cát, Bình Dương",
+    salary: "155.000 - 470.000 VNĐ/ca (đã gồm phụ cấp)",
+    location:
+      "Kho Bến Cát (Bình Dương): Số 8, Đường D6, Phường Hòa Lợi, TP. Bến Cát, Bình Dương (Đối diện KAHONG)",
+    schedule: "06:00 - 15:00 (250k + 25k phụ cấp)",
+    badge: "Bình Dương • Tuyển gấp • Lương Thứ 3 & Thứ 5",
+  },
+  {
     jobId: "hcm-binh-tan",
     title: "Nhân viên chính thức Kho SPX - Quận Bình Tân (TP.HCM)",
     salary: "10.500.000 - 12.500.000 VNĐ/tháng",

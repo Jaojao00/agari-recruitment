@@ -60,12 +60,14 @@ interface ChatMessageItem {
 
 const QUICK_QUESTIONS = [
   { label: "📍 Vĩnh Long Part-time", text: "Mình muốn ứng tuyển khu vực Vĩnh Long" },
+  { label: "🔥 Bến Cát Bình Dương", text: "Mình muốn ứng tuyển khu vực Bến Cát Bình Dương" },
   { label: "📍 TP.HCM SPX", text: "Mình muốn ứng tuyển khu vực TP.HCM SPX" },
   { label: "📋 Kiểm tra hồ sơ", text: "Kiểm tra trạng thái hồ sơ ứng tuyển của tôi" },
 ];
 
 const CHAT_PROVINCE_OPTIONS = [
   "Vĩnh Long (SW SOC – Part-time KCN Bình Minh)",
+  "Bình Dương – Kho Bến Cát (P. Hòa Lợi)",
   "TP.HCM – Kho SPX (Bình Tân / Tân Phú / 19 Hub)",
   "Cần Thơ",
   "Sóc Trăng",

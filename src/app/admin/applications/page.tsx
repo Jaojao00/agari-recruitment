@@ -55,7 +55,8 @@ function ApplicationsContent() {
         jobIdFilter.includes("soc-trang") ||
         jobIdFilter.includes("long-thoi-can-tho") ||
         jobIdFilter.includes("spx-fulltime") ||
-        jobIdFilter.includes("agari-part-time")),
+        jobIdFilter.includes("agari-part-time") ||
+        jobIdFilter.includes("ben-cat-binh-duong")),
   );
 
   const fetchApplications = useCallback(async () => {
