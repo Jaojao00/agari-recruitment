@@ -668,33 +668,6 @@ export default function UngTuyenPage() {
                                   <span className="whitespace-normal break-words">{loc}</span>
                                 </SelectItem>
                               ))
-                            ) : jobId === "ben-cat-binh-duong" ? (
-                              <>
-                                <SelectItem value="06:00 - 11:00 (170.000 VNĐ/Ca)">
-                                  06:00 – 11:00 • 170.000 VNĐ / Ca
-                                </SelectItem>
-                                <SelectItem value="06:00 - 15:00 (250k + 25k phụ cấp)">
-                                  06:00 – 15:00 • 250.000 VNĐ + 25.000 VNĐ phụ cấp
-                                </SelectItem>
-                                <SelectItem value="13:00 - 22:00 (265k + 25k phụ cấp)">
-                                  13:00 – 22:00 • 265.000 VNĐ + 25.000 VNĐ phụ cấp
-                                </SelectItem>
-                                <SelectItem value="15:00 - 20:00 (170k + 20k phụ cấp)">
-                                  15:00 – 20:00 • 170.000 VNĐ + 20.000 VNĐ phụ cấp
-                                </SelectItem>
-                                <SelectItem value="18:00 - 22:00 (140k + 15k phụ cấp)">
-                                  18:00 – 22:00 • 140.000 VNĐ + 15.000 VNĐ phụ cấp
-                                </SelectItem>
-                                <SelectItem value="18:00 - 06:00 (440k + 30k phụ cấp)">
-                                  18:00 – 06:00 • 440.000 VNĐ + 30.000 VNĐ phụ cấp
-                                </SelectItem>
-                                <SelectItem value="20:00 - 05:00 (340k + 20k phụ cấp)">
-                                  20:00 – 05:00 • 340.000 VNĐ + 20.000 VNĐ phụ cấp
-                                </SelectItem>
-                                <SelectItem value="22:00 - 06:00 (300k + 15k phụ cấp)">
-                                  22:00 – 06:00 • 300.000 VNĐ + 15.000 VNĐ phụ cấp
-                                </SelectItem>
-                              </>
                             ) : jobId === "soc-trang" ? (
                               [
                                 "06 Nam Kỳ Khởi Nghĩa, Phường Sóc Trăng, Thành phố Cần Thơ, Sóc Trăng.",
@@ -706,14 +679,6 @@ export default function UngTuyenPage() {
                             ) : jobId === "long-thoi-can-tho" ? (
                               [
                                 "Quốc Lộ 91, Khu Vực Tân Lợi 1, Phường Thới Long, Thành phố Cần Thơ, Cần Thơ",
-                              ].map((loc) => (
-                                <SelectItem key={loc} value={loc} className="whitespace-normal py-2">
-                                  <span className="whitespace-normal break-words">{loc}</span>
-                                </SelectItem>
-                              ))
-                            ) : jobId === "ben-cat-binh-duong" ? (
-                              [
-                                "Kho Bến Cát (Bình Dương): Số 8, Đường D6, Phường Hòa Lợi, TP. Bến Cát, Bình Dương (Đối diện KAHONG)",
                               ].map((loc) => (
                                 <SelectItem key={loc} value={loc} className="whitespace-normal py-2">
                                   <span className="whitespace-normal break-words">{loc}</span>
@@ -806,33 +771,6 @@ export default function UngTuyenPage() {
                                   Ca chiều - tối (Ca 4 & 5) • 14:00 - 23:00 & 15:00 - 24:00
                                 </SelectItem>
                               </>
-                            ) : jobId === "ben-cat-binh-duong" ? (
-                              <>
-                                <SelectItem value="06:00 - 11:00 (170.000 VNĐ/Ca)">
-                                  06:00 – 11:00 • 170.000 VNĐ / Ca
-                                </SelectItem>
-                                <SelectItem value="06:00 - 15:00 (250k + 25k phụ cấp)">
-                                  06:00 – 15:00 • 250.000 VNĐ + 25.000 VNĐ phụ cấp
-                                </SelectItem>
-                                <SelectItem value="13:00 - 22:00 (265k + 25k phụ cấp)">
-                                  13:00 – 22:00 • 265.000 VNĐ + 25.000 VNĐ phụ cấp
-                                </SelectItem>
-                                <SelectItem value="15:00 - 20:00 (170k + 20k phụ cấp)">
-                                  15:00 – 20:00 • 170.000 VNĐ + 20.000 VNĐ phụ cấp
-                                </SelectItem>
-                                <SelectItem value="18:00 - 22:00 (140k + 15k phụ cấp)">
-                                  18:00 – 22:00 • 140.000 VNĐ + 15.000 VNĐ phụ cấp
-                                </SelectItem>
-                                <SelectItem value="18:00 - 06:00 (440k + 30k phụ cấp)">
-                                  18:00 – 06:00 • 440.000 VNĐ + 30.000 VNĐ phụ cấp
-                                </SelectItem>
-                                <SelectItem value="20:00 - 05:00 (340k + 20k phụ cấp)">
-                                  20:00 – 05:00 • 340.000 VNĐ + 20.000 VNĐ phụ cấp
-                                </SelectItem>
-                                <SelectItem value="22:00 - 06:00 (300k + 15k phụ cấp)">
-                                  22:00 – 06:00 • 300.000 VNĐ + 15.000 VNĐ phụ cấp
-                                </SelectItem>
-                              </>
                             ) : jobId === "soc-trang" ? (
                               <>
                                 <SelectItem value="08:00 - 17:00">
@@ -860,14 +798,6 @@ export default function UngTuyenPage() {
                                   Ca 3 • 09:00 - 18:00
                                 </SelectItem>
                               </>
-                            ) : jobId === "ben-cat-binh-duong" ? (
-                              [
-                                "Kho Bến Cát (Bình Dương): Số 8, Đường D6, Phường Hòa Lợi, TP. Bến Cát, Bình Dương (Đối diện KAHONG)",
-                              ].map((loc) => (
-                                <SelectItem key={loc} value={loc} className="whitespace-normal py-2">
-                                  <span className="whitespace-normal break-words">{loc}</span>
-                                </SelectItem>
-                              ))
                             ) : jobId === "tech-link-quan-7" ? (
                               <>
                                 <SelectItem value="Ca 8 tiếng Ngày • 300.000 VNĐ/Ca">
