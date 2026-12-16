@@ -18,7 +18,9 @@ export default function HomePage() {
       <header className="bg-red-700 text-white sticky top-0 z-50 shadow-md">
         <div className="container mx-auto px-3 sm:px-4 py-2.5 sm:py-3.5 flex justify-between items-center gap-2">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-            <div className="text-lg sm:text-2xl font-black tracking-tight shrink-0">AGARI</div>
+            <div className="text-lg sm:text-2xl font-black tracking-tight shrink-0">
+              AGARI
+            </div>
             <Link
               href="/ho-so-online"
               className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-yellow-400 hover:bg-yellow-300 text-red-950 font-extrabold text-[11px] sm:text-xs transition shadow-xs whitespace-nowrap"
@@ -46,7 +48,7 @@ export default function HomePage() {
               Vị trí khác
             </Link>
           </nav>
-          <Link href="/ung-tuyen?job=tech-link-quan-7" className="shrink-0">
+          <Link href="/ung-tuyen?job=agari-part-time" className="shrink-0">
             <Button
               variant="secondary"
               className="bg-white text-red-700 hover:bg-gray-100 font-bold text-xs sm:text-sm h-8 sm:h-10 px-3 sm:px-4 whitespace-nowrap"
@@ -57,33 +59,33 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* HERO SECTION - DỰ ÁN MỚI AGARI × TECH-LINK */}
+      {/* HERO SECTION - SW SOC KCN BÌNH MINH, VĨNH LONG */}
       <section
         className="relative min-h-[540px] sm:min-h-[650px] overflow-hidden bg-slate-950 bg-cover bg-center bg-no-repeat text-white md:min-h-[700px]"
-        style={{ backgroundImage: "url('/tech-link-factory.jpg')" }}
+        style={{ backgroundImage: "url('/sw-soc-vinh-long.jpg')" }}
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-red-950/88 via-red-900/75 to-slate-950/88"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-red-950/85 via-red-900/72 to-slate-950/88"></div>
         <div className="container mx-auto px-4 py-10 sm:py-16 md:py-24 relative z-10 text-center flex flex-col items-center">
           <div className="mb-4 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full bg-yellow-400/95 px-3.5 py-1 text-[11px] sm:text-xs md:text-sm font-black uppercase tracking-wide text-red-950 shadow-lg">
-            <span>🔥 DỰ ÁN MỚI • AGARI × TECH-LINK</span>
+            <span>🔥 KHO SPX EXPRESS • SW SOC</span>
             <span className="hidden sm:inline">•</span>
-            <span>KCX TÂN THUẬN, Q.7</span>
+            <span>KCN BÌNH MINH, VĨNH LONG</span>
           </div>
 
           <h1 className="text-2xl sm:text-4xl md:text-6xl font-extrabold uppercase tracking-tight mb-3 sm:mb-4 drop-shadow-md leading-tight">
             Tuyển Gấp{" "}
             <span className="text-yellow-300 block md:inline mt-1 md:mt-0">
-              Nhân Viên Sản Xuất / Kho
+              Lao Động Phổ Thông Part-time
             </span>{" "}
-            TECH LINK
+            SW SOC Vĩnh Long
           </h1>
           <p className="text-sm sm:text-lg md:text-2xl font-medium mb-6 sm:mb-8 text-red-50 max-w-3xl leading-relaxed">
-            Bao cơm theo ca • Nhận lương tuần uy tín vào Thứ 6 • Nghỉ 1h30p/ca • Đi làm ngay
+            Đăng ký lịch làm việc linh hoạt theo tuần • Nhận lương uy tín vào Thứ 6 • Không cần kinh nghiệm
           </p>
 
           <div className="bg-white text-red-700 rounded-full px-5 py-2.5 sm:px-8 sm:py-3.5 md:px-10 md:py-4 mb-7 sm:mb-10 shadow-xl border-4 border-yellow-300 transform -rotate-1 max-w-full">
             <p className="text-xl sm:text-3xl md:text-4xl font-black whitespace-nowrap">
-              300.000 – 500.000{" "}
+              125.000 – 280.000{" "}
               <span className="text-sm sm:text-xl md:text-2xl text-gray-600">
                 VNĐ / CA
               </span>
@@ -91,21 +93,27 @@ export default function HomePage() {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto px-2 sm:px-4">
-            <Link href="/ung-tuyen?job=tech-link-quan-7" className="w-full sm:w-auto">
+            <Link
+              href="/ung-tuyen?job=agari-part-time"
+              className="w-full sm:w-auto"
+            >
               <Button
                 size="lg"
                 className="w-full bg-yellow-400 hover:bg-yellow-500 text-red-900 font-black text-base sm:text-lg h-12 sm:h-14 px-6 sm:px-8 rounded-full shadow-xl transition-transform hover:scale-105"
               >
-                ỨNG TUYỂN TECH LINK NGAY
+                ĐĂNG KÝ ĐI LÀM NGAY
               </Button>
             </Link>
-            <Link href="/viec-lam/tech-link-quan-7" className="w-full sm:w-auto">
+            <Link
+              href="/viec-lam/agari-part-time"
+              className="w-full sm:w-auto"
+            >
               <Button
                 size="lg"
                 variant="outline"
                 className="w-full bg-black/25 border-white text-white hover:bg-white/15 hover:text-white font-semibold text-base sm:text-lg h-12 sm:h-14 px-6 sm:px-8 rounded-full transition"
               >
-                XEM CHI TIẾT DỰ ÁN
+                XEM CHI TIẾT PART-TIME
               </Button>
             </Link>
           </div>
@@ -132,66 +140,75 @@ export default function HomePage() {
           </div>
 
           <div className="grid gap-4 grid-cols-1">
-          <LiveRecruitmentStatsSection />
-            {/* Card DỰ ÁN MỚI: TECH LINK - KCX TÂN THUẬN, QUẬN 7 */}
+            <LiveRecruitmentStatsSection />
+
+            {/* Card 1: Part-time Vĩnh Long (SW SOC - KCN Bình Minh) */}
             <article className="overflow-hidden rounded-2xl border-2 border-red-500 bg-gradient-to-r from-red-50/40 via-white to-amber-50/40 shadow-md transition hover:-translate-y-0.5 hover:shadow-xl">
               <div className="grid md:grid-cols-[200px_1fr] md:items-stretch">
                 <div
                   className="relative flex min-h-36 md:min-h-full items-center justify-center bg-slate-900 bg-cover bg-center p-6 text-center text-white"
-                  style={{ backgroundImage: "url('/tech-link-factory.jpg')" }}
+                  style={{ backgroundImage: "url('/sw-soc-vinh-long.jpg')" }}
                 >
                   <div className="absolute inset-0 bg-red-900/70" />
                   <div className="relative z-10">
-                    <p className="text-2xl font-black italic tracking-tight">TECH-LINK</p>
+                    <p className="text-2xl font-black italic tracking-tight">
+                      SW SOC
+                    </p>
                     <p className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-yellow-300">
-                      KCX Tân Thuận · Q.7
+                      KCN Bình Minh · Vĩnh Long
                     </p>
                     <div className="mx-auto mt-3 h-1 w-12 bg-yellow-400" />
                   </div>
                 </div>
-                <div className="p-6 md:p-7 flex flex-col md:flex-row md:items-center gap-6 justify-between">
-                  <div className="space-y-4">
+                <div className="p-5 md:p-7 flex flex-col md:flex-row md:items-center gap-5 justify-between">
+                  <div className="space-y-3">
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
                         <p className="text-xs font-bold uppercase tracking-[0.16em] text-red-700">
-                          Dự án mới · Sản xuất / Kho · Quận 7, TP.HCM
+                          Part-time · Thời vụ linh hoạt · Vĩnh Long
                         </p>
-                        <span className="rounded-full bg-red-600 px-2.5 py-0.5 text-[11px] font-black uppercase text-white animate-pulse">
-                          🔥 TUYỂN GẤP - BAO CƠM - LƯƠNG TUẦN THỨ 6
+                        <span className="rounded-full bg-emerald-100 border border-emerald-300 px-2.5 py-0.5 text-[11px] font-black uppercase text-emerald-900">
+                          🔥 Đang mở tuyển • Lương tuần Thứ 6
                         </span>
                       </div>
-                      <h3 className="mt-1 text-xl font-bold text-gray-900">
-                        Nhân viên Sản xuất / Kho TECH LINK (KCX Tân Thuận, Quận 7)
+                      <h3 className="mt-1 text-lg sm:text-xl font-bold text-gray-900">
+                        Lao động phổ thông / Nhân viên kho Part-time (SW SOC)
                       </h3>
                       <p className="mt-1 text-xs font-semibold text-emerald-700">
-                        ⚡ Công việc: Kho linh kiện ô tô, nhựa gia dụng, đóng gói, đổ khuôn,... được hướng dẫn cụ thể • Có nhận Part-time đăng ký lịch theo tuần
+                        ⚡ 5 khung ca linh hoạt (Ca 4h–5h: 125k–155k | Ca 8h–9h: 230k–280k) • Tự do đăng ký lịch tuần • Không cần kinh nghiệm
                       </p>
-                      <p className="mt-1 text-sm text-gray-500">
-                        Số 05B-07A Đường Số 15, Khu Chế Xuất Tân Thuận, Quận 7, TP.HCM
+                      <p className="mt-1 text-xs sm:text-sm text-gray-500">
+                        Lô 01, kho số A01, KCN Bình Minh, Ấp Mỹ Lợi, Xã Mỹ Hòa, Tỉnh Vĩnh Long
                       </p>
                     </div>
-                    <div className="flex flex-wrap gap-2 text-sm">
+                    <div className="flex flex-wrap gap-2 text-xs sm:text-sm">
                       <span className="rounded-md bg-red-100 px-3 py-1.5 font-bold text-red-800">
-                        300k – 500k VNĐ/Ca
+                        125.000 – 280.000 VNĐ/ca
                       </span>
-                      <span className="rounded-md bg-emerald-100 px-3 py-1.5 font-semibold text-emerald-800">
-                        Bao cơm theo ca
+                      <span className="rounded-md bg-gray-100 px-3 py-1.5 text-gray-700">
+                        Đăng ký lịch tuần
                       </span>
-                      <span className="rounded-md bg-yellow-100 px-3 py-1.5 font-semibold text-yellow-900">
-                        Lương tuần Thứ 6
+                      <span className="rounded-md bg-yellow-100 px-3 py-1.5 font-semibold text-yellow-800">
+                        Nhận lương Thứ 6
                       </span>
-                      <span className="rounded-md bg-blue-100 px-3 py-1.5 font-semibold text-blue-800">
-                        Có nhận Part-time theo tuần
+                      <span className="rounded-md bg-gray-100 px-3 py-1.5 text-gray-700">
+                        Hợp sinh viên & làm thêm
                       </span>
                     </div>
                   </div>
-                  <div className="mt-4 md:mt-0 md:shrink-0 md:border-l md:border-red-100 md:pl-6 flex flex-col sm:flex-row md:flex-col lg:flex-row gap-3 items-center">
-                    <Link href="/viec-lam/tech-link-quan-7" className="w-full">
-                      <Button variant="outline" className="w-full border-gray-300 font-bold text-gray-700 hover:bg-gray-50 md:min-w-[130px]">
+                  <div className="mt-2 md:mt-0 md:shrink-0 md:border-l md:border-red-100 md:pl-6 flex flex-col sm:flex-row md:flex-col lg:flex-row gap-2.5 items-center">
+                    <Link href="/viec-lam/agari-part-time" className="w-full">
+                      <Button
+                        variant="outline"
+                        className="w-full border-gray-300 font-bold text-gray-700 hover:bg-gray-50 md:min-w-[130px]"
+                      >
                         XEM CHI TIẾT
                       </Button>
                     </Link>
-                    <Link href="/ung-tuyen?job=tech-link-quan-7" className="w-full">
+                    <Link
+                      href="/ung-tuyen?job=agari-part-time"
+                      className="w-full"
+                    >
                       <Button className="w-full bg-red-700 font-bold text-white hover:bg-red-800 md:min-w-[130px]">
                         ỨNG TUYỂN
                       </Button>
@@ -206,8 +223,12 @@ export default function HomePage() {
               <div className="grid md:grid-cols-[200px_1fr] md:items-stretch">
                 <div className="flex min-h-32 md:min-h-full items-center justify-center bg-[#d90012] p-6 text-center text-white">
                   <div>
-                    <p className="text-3xl font-black italic tracking-tight">SPX</p>
-                    <p className="mt-2 text-xs font-bold uppercase tracking-[0.2em] text-yellow-300">Express</p>
+                    <p className="text-3xl font-black italic tracking-tight">
+                      SPX
+                    </p>
+                    <p className="mt-2 text-xs font-bold uppercase tracking-[0.2em] text-yellow-300">
+                      Express
+                    </p>
                     <div className="mx-auto mt-4 h-1 w-12 bg-yellow-400" />
                   </div>
                 </div>
@@ -244,11 +265,17 @@ export default function HomePage() {
                   </div>
                   <div className="mt-4 md:mt-0 md:shrink-0 md:border-l md:border-gray-100 md:pl-6 flex flex-col sm:flex-row md:flex-col lg:flex-row gap-3 items-center">
                     <Link href="/viec-lam/tp-ho-chi-minh" className="w-full">
-                      <Button variant="outline" className="w-full border-gray-300 font-bold text-gray-700 hover:bg-gray-50 md:min-w-[130px]">
+                      <Button
+                        variant="outline"
+                        className="w-full border-gray-300 font-bold text-gray-700 hover:bg-gray-50 md:min-w-[130px]"
+                      >
                         XEM CHI TIẾT
                       </Button>
                     </Link>
-                    <Link href="/ung-tuyen?job=hcm-binh-tan" className="w-full">
+                    <Link
+                      href="/ung-tuyen?job=hcm-binh-tan"
+                      className="w-full"
+                    >
                       <Button className="w-full bg-red-700 font-bold text-white hover:bg-red-800 md:min-w-[130px]">
                         ỨNG TUYỂN
                       </Button>
@@ -263,8 +290,12 @@ export default function HomePage() {
               <div className="grid md:grid-cols-[200px_1fr] md:items-stretch">
                 <div className="flex min-h-32 md:min-h-full items-center justify-center bg-[#d90012] p-6 text-center text-white">
                   <div>
-                    <p className="text-3xl font-black italic tracking-tight">SPX</p>
-                    <p className="mt-2 text-xs font-bold uppercase tracking-[0.2em] text-yellow-300">Express</p>
+                    <p className="text-3xl font-black italic tracking-tight">
+                      SPX
+                    </p>
+                    <p className="mt-2 text-xs font-bold uppercase tracking-[0.2em] text-yellow-300">
+                      Express
+                    </p>
                     <div className="mx-auto mt-4 h-1 w-12 bg-yellow-400" />
                   </div>
                 </div>
@@ -301,11 +332,17 @@ export default function HomePage() {
                   </div>
                   <div className="mt-4 md:mt-0 md:shrink-0 md:border-l md:border-gray-100 md:pl-6 flex flex-col sm:flex-row md:flex-col lg:flex-row gap-3 items-center">
                     <Link href="/viec-lam/tp-ho-chi-minh" className="w-full">
-                      <Button variant="outline" className="w-full border-gray-300 font-bold text-gray-700 hover:bg-gray-50 md:min-w-[130px]">
+                      <Button
+                        variant="outline"
+                        className="w-full border-gray-300 font-bold text-gray-700 hover:bg-gray-50 md:min-w-[130px]"
+                      >
                         XEM CHI TIẾT
                       </Button>
                     </Link>
-                    <Link href="/ung-tuyen?job=hcm-tan-phu" className="w-full">
+                    <Link
+                      href="/ung-tuyen?job=hcm-tan-phu"
+                      className="w-full"
+                    >
                       <Button className="w-full bg-red-700 font-bold text-white hover:bg-red-800 md:min-w-[130px]">
                         ỨNG TUYỂN
                       </Button>
@@ -314,153 +351,112 @@ export default function HomePage() {
                 </div>
               </div>
             </article>
-
-            {/* Card 3: Part-time Vĩnh Long (Bổ sung đầy đủ thông tin) */}
-            <article className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg">
-              <div className="grid md:grid-cols-[200px_1fr] md:items-stretch">
-                <div className="flex min-h-28 md:min-h-full items-center justify-center bg-[#d90012] p-5 md:p-6 text-center text-white">
-                  <div>
-                    <p className="text-3xl font-black italic tracking-tight">SPX</p>
-                    <p className="mt-1.5 text-xs font-bold uppercase tracking-[0.2em] text-yellow-300">Express</p>
-                    <div className="mx-auto mt-3 h-1 w-12 bg-yellow-400" />
-                  </div>
-                </div>
-                <div className="p-5 md:p-7 flex flex-col md:flex-row md:items-center gap-5 justify-between">
-                  <div className="space-y-3">
-                    <div>
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <p className="text-xs font-bold uppercase tracking-[0.16em] text-red-700">
-                          Part-time · Thời vụ linh hoạt · Vĩnh Long
-                        </p>
-                        <span className="rounded-full bg-emerald-100 border border-emerald-300 px-2.5 py-0.5 text-[11px] font-black uppercase text-emerald-900">
-                          🔥 Đang mở tuyển • Lương tuần Thứ 6
-                        </span>
-                      </div>
-                      <h3 className="mt-1 text-lg sm:text-xl font-bold text-gray-900">
-                        Lao động phổ thông / Nhân viên kho Part-time (SW SOC)
-                      </h3>
-                      <p className="mt-1 text-xs font-semibold text-emerald-700">
-                        ⚡ 5 khung ca linh hoạt (Ca 4h–5h: 125k–155k | Ca 8h–9h: 250k–300k) • Tự do đăng ký lịch tuần • Không cần kinh nghiệm
-                      </p>
-                      <p className="mt-1 text-xs sm:text-sm text-gray-500">
-                        Lô 01, kho số A01, KCN Bình Minh, Ấp Mỹ Lợi, Xã Mỹ Hòa, Tỉnh Vĩnh Long
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap gap-2 text-xs sm:text-sm">
-                      <span className="rounded-md bg-red-50 px-3 py-1.5 font-semibold text-red-700">
-                        125.000 – 280.000 VNĐ/ca
-                      </span>
-                      <span className="rounded-md bg-gray-100 px-3 py-1.5 text-gray-700">
-                        Đăng ký lịch tuần
-                      </span>
-                      <span className="rounded-md bg-yellow-100 px-3 py-1.5 font-semibold text-yellow-800">
-                        Nhận lương Thứ 6
-                      </span>
-                      <span className="rounded-md bg-gray-100 px-3 py-1.5 text-gray-700">
-                        Hợp sinh viên & làm thêm
-                      </span>
-                    </div>
-                  </div>
-                  <div className="mt-2 md:mt-0 md:shrink-0 md:border-l md:border-gray-100 md:pl-6 flex flex-col sm:flex-row md:flex-col lg:flex-row gap-2.5 items-center">
-                    <Link href="/viec-lam/agari-part-time" className="w-full">
-                      <Button variant="outline" className="w-full border-gray-300 font-bold text-gray-700 hover:bg-gray-50 md:min-w-[130px]">
-                        XEM CHI TIẾT
-                      </Button>
-                    </Link>
-                    <Link href="/ung-tuyen?job=agari-part-time" className="w-full">
-                      <Button className="w-full bg-red-700 font-bold text-white hover:bg-red-800 md:min-w-[130px]">
-                        ỨNG TUYỂN
-                      </Button>
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            {/* Các vị trí tạm ngưng tuyển đã ẩn: Vĩnh Long Full-time BPO, Sóc Trăng S-BPO, Long Thới Cần Thơ, Đồng Tháp, Thốt Nốt */}
           </div>
         </div>
       </section>
 
       <main className="container mx-auto px-4 py-12 flex-1" id="chi-tiet">
-        {/* LƯƠNG & THƯỞNG SECTION - DỰ ÁN MỚI TECH LINK */}
+        {/* LƯƠNG & CA LÀM SECTION - SW SOC KCN BÌNH MINH, VĨNH LONG */}
         <section id="luong" className="mb-16">
           <div className="text-center mb-10">
             <span className="inline-block rounded-full bg-red-100 px-4 py-1 text-xs font-extrabold uppercase tracking-wider text-red-700 mb-3">
-              Dự án trọng điểm • AGARI × TECH-LINK (KCX Tân Thuận, Q.7)
+              Kho SPX Express • SW SOC KCN Bình Minh, Vĩnh Long
             </span>
             <h2 className="text-3xl font-bold text-gray-900 uppercase">
-              Mức lương hấp dẫn theo ca (Lương tuần Thứ 6)
+              Mức lương theo ca (Trả lương Thứ 6 hàng tuần)
             </h2>
             <div className="w-24 h-1 bg-red-600 mx-auto mt-4"></div>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
             <Card className="border-t-4 border-t-amber-500 shadow-sm hover:shadow-md transition">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm text-gray-600 uppercase font-bold">
-                  ☀️ Ca 8 tiếng Ngày
+                  ☀️ Ca 1 (06:00 – 15:00)
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-black text-gray-900">
-                  300.000
-                  <span className="text-sm font-semibold text-gray-500 ml-1">
+                <div className="text-2xl font-black text-gray-900">
+                  230.000
+                  <span className="text-xs font-semibold text-gray-500 ml-1">
                     VNĐ / Ca
                   </span>
                 </div>
-                <p className="text-xs text-gray-500 mt-1">Bao cơm theo ca • Nghỉ 1h30p</p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-t-4 border-t-indigo-500 shadow-sm hover:shadow-md transition">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm text-gray-600 uppercase font-bold">
-                  🌙 Ca 8 tiếng Đêm
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="text-3xl font-black text-gray-900">
-                  350.000
-                  <span className="text-sm font-semibold text-gray-500 ml-1">
-                    VNĐ / Ca
-                  </span>
-                </div>
-                <p className="text-xs text-gray-500 mt-1">Bao cơm theo ca • Nghỉ 1h30p</p>
+                <p className="text-xs text-gray-500 mt-1">
+                  Ca ngày tiêu chuẩn
+                </p>
               </CardContent>
             </Card>
 
             <Card className="border-t-4 border-t-orange-500 shadow-sm hover:shadow-md transition">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm text-gray-600 uppercase font-bold">
-                  ☀️ Ca 12 tiếng Ngày (08:00–20:00)
+                  🌤️ Ca 2 (13:00 – 22:00)
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-black text-gray-900">
-                  435.000
-                  <span className="text-sm font-semibold text-gray-500 ml-1">
+                <div className="text-2xl font-black text-gray-900">
+                  230.000
+                  <span className="text-xs font-semibold text-gray-500 ml-1">
                     VNĐ / Ca
                   </span>
                 </div>
-                <p className="text-xs text-gray-500 mt-1">Bao cơm theo ca • Nghỉ 1h30p</p>
+                <p className="text-xs text-gray-500 mt-1">
+                  Ca chiều tiêu chuẩn
+                </p>
               </CardContent>
             </Card>
 
             <Card className="border-t-4 border-t-red-700 bg-red-50 shadow-sm hover:shadow-md transition">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm text-red-700 uppercase font-black">
-                  🌙 Ca 12 tiếng Đêm (20:00–08:00)
+                  🌙 Ca 3 (22:00 – 06:00)
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-black text-red-700">
-                  500.000
-                  <span className="text-sm font-semibold text-red-600 ml-1">
+                <div className="text-2xl font-black text-red-700">
+                  280.000
+                  <span className="text-xs font-semibold text-red-600 ml-1">
                     VNĐ / Ca
                   </span>
                 </div>
-                <p className="text-xs text-red-700/80 mt-1 font-medium">Thu nhập cao nhất • Lương tuần Thứ 6</p>
+                <p className="text-xs text-red-700/80 mt-1 font-medium">
+                  Ca đêm thu nhập cao nhất
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-t-4 border-t-blue-500 shadow-sm hover:shadow-md transition">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm text-gray-600 uppercase font-bold">
+                  ⏱️ Ca 4 (18:00 – 22:00)
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-black text-gray-900">
+                  125.000
+                  <span className="text-xs font-semibold text-gray-500 ml-1">
+                    VNĐ / Ca
+                  </span>
+                </div>
+                <p className="text-xs text-gray-500 mt-1">Ca ngắn 4 tiếng</p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-t-4 border-t-emerald-500 shadow-sm hover:shadow-md transition">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm text-gray-600 uppercase font-bold">
+                  🌅 Ca 5 (06:00 – 11:00)
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-black text-gray-900">
+                  155.000
+                  <span className="text-xs font-semibold text-gray-500 ml-1">
+                    VNĐ / Ca
+                  </span>
+                </div>
+                <p className="text-xs text-gray-500 mt-1">Ca ngắn 5 tiếng</p>
               </CardContent>
             </Card>
           </div>
@@ -475,7 +471,7 @@ export default function HomePage() {
                   Nhận lương tuần Thứ 6
                 </h4>
                 <p className="text-gray-600 text-sm">
-                  Thanh toán lương đều đặn, đúng hẹn vào Thứ 6 hàng tuần.
+                  Chốt công từ Thứ 2 đến Chủ nhật, nhận lương đều đặn vào Thứ 6 tuần kế tiếp.
                 </p>
               </div>
             </div>
@@ -486,10 +482,10 @@ export default function HomePage() {
               </div>
               <div>
                 <h4 className="font-bold text-gray-900 mb-1">
-                  Bao cơm theo ca làm việc
+                  Đăng ký lịch linh hoạt
                 </h4>
                 <p className="text-gray-600 text-sm">
-                  Hỗ trợ bữa ăn đầy đủ tại công ty giúp tiết kiệm chi phí sinh hoạt.
+                  Tự chọn ca rảnh theo tuần, phù hợp cho sinh viên và người làm thêm.
                 </p>
               </div>
             </div>
@@ -499,9 +495,11 @@ export default function HomePage() {
                 <Clock size={24} />
               </div>
               <div>
-                <h4 className="font-bold text-gray-900 mb-1">Nghỉ 1 tiếng 30 phút / ca</h4>
+                <h4 className="font-bold text-gray-900 mb-1">
+                  Không cần kinh nghiệm
+                </h4>
                 <p className="text-gray-600 text-sm">
-                  Thời gian nghỉ ngơi thoải mái, chia làm 2 lần nghỉ trong mỗi ca.
+                  Công việc kho đơn giản, vào làm được quản lý hướng dẫn chi tiết từ A–Z.
                 </p>
               </div>
             </div>
@@ -509,21 +507,20 @@ export default function HomePage() {
         </section>
 
         <div className="grid lg:grid-cols-12 gap-8 mb-16 items-start">
-          {/* CỘT TRÁI: QUYỀN LỢI + YÊU CẦU & NỘI QUY + MÔ TẢ CÔNG VIỆC */}
+          {/* CỘT TRÁI: QUYỀN LỢI + YÊU CẦU */}
           <div className="lg:col-span-7 space-y-8">
             <section id="quyen-loi">
               <h2 className="text-2xl font-bold text-gray-900 uppercase mb-4 flex items-center gap-2">
                 <ShieldCheck className="text-red-600" />
-                Chế độ đãi ngộ & Mô tả công việc
+                Mô tả công việc & Quyền lợi (SW SOC)
               </h2>
               <div className="bg-white rounded-xl p-6 md:p-8 shadow-sm border border-gray-100 space-y-4">
                 <ul className="space-y-3.5">
                   {[
-                    "Công việc: Kho linh kiện ô tô, nhựa gia dụng, đóng gói, đổ khuôn, kiểm tra sản phẩm... được hướng dẫn cụ thể từ A–Z.",
-                    "Có thể đăng ký làm Full-time hoặc Part-time linh hoạt theo tuần (phù hợp sinh viên & người làm thêm).",
-                    "BAO CƠM theo ca làm việc, nghỉ tổng cộng 1 tiếng 30 phút/ca (chia làm 2 lần nghỉ).",
+                    "Hỗ trợ lên/xuống hàng hóa, quét mã đơn hàng và phân loại bưu kiện tại kho SPX Express (SW SOC).",
+                    "Không yêu cầu kinh nghiệm, vào làm được quản lý hướng dẫn từ A–Z.",
+                    "Chủ động chọn 1 trong 5 khung ca (từ 4 tiếng đến 9 tiếng) theo lịch rảnh mỗi tuần.",
                     "Thanh toán lương tuần uy tín, đều đặn vào Thứ 6 hàng tuần.",
-                    "Hồ sơ đơn giản: Chỉ cần CCCD photo (chi phí photo được công ty hoàn trả vào kỳ lương).",
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-3">
                       <CheckCircle2
@@ -540,15 +537,14 @@ export default function HomePage() {
             <section id="yeu-cau">
               <h2 className="text-2xl font-bold text-gray-900 uppercase mb-4 flex items-center gap-2">
                 <CheckCircle2 className="text-red-600" />
-                Yêu cầu & Nội quy làm việc
+                Yêu cầu ứng viên
               </h2>
               <div className="bg-white rounded-xl p-6 md:p-8 shadow-sm border border-gray-100">
                 <div className="space-y-3.5">
                   {[
-                    "Sức khỏe & Tác phong: Biết đọc, biết viết, không cận thị, chịu được môi trường nóng, đứng làm việc và đáp ứng được việc xoay ca.",
-                    "Trang phục & Kỷ luật: Mặc quần dài khi đi làm; không hút thuốc trong công ty; không mang điện thoại vào khu vực làm việc.",
-                    "Hồ sơ đi làm: Chỉ cần CCCD photo (Chi phí photo sẽ được công ty hoàn trả lại vào kỳ lương).",
-                    "Điều kiện nhận lương: Có tài khoản VNeID mức 2 và SMS chính chủ.",
+                    "Độ tuổi: Nam/Nữ từ 18 – 35 tuổi, sức khỏe tốt, trung thực, chịu khó.",
+                    "Giấy tờ bắt buộc: CCCD gắn chip bản gốc và tài khoản VNeID mức 2.",
+                    "Trang phục đi làm: Mặc quần dài, mang giày/dép có quai hậu.",
                   ].map((item, i) => (
                     <div key={i} className="flex items-start gap-3">
                       <div className="w-2 h-2 bg-red-600 rounded-full mt-2 shrink-0"></div>
@@ -559,20 +555,38 @@ export default function HomePage() {
 
                 <div className="mt-6 pt-6 border-t border-gray-100">
                   <h4 className="font-semibold text-gray-900 mb-3">
-                    🕐 Khung ca làm việc tại Tech Link (Xoay ca):
+                    🕐 5 khung ca Part-time tại SW SOC Vĩnh Long:
                   </h4>
                   <div className="flex flex-wrap gap-2">
-                    <Badge variant="outline" className="text-sm py-1 border-amber-300 bg-amber-50 text-amber-900">
-                      Ca 8h Ngày: 300k
+                    <Badge
+                      variant="outline"
+                      className="text-sm py-1 border-amber-300 bg-amber-50 text-amber-900"
+                    >
+                      Ca 1 (06:00–15:00): 230k
                     </Badge>
-                    <Badge variant="outline" className="text-sm py-1 border-indigo-300 bg-indigo-50 text-indigo-900">
-                      Ca 8h Đêm: 350k
+                    <Badge
+                      variant="outline"
+                      className="text-sm py-1 border-orange-300 bg-orange-50 text-orange-900"
+                    >
+                      Ca 2 (13:00–22:00): 230k
                     </Badge>
-                    <Badge variant="outline" className="text-sm py-1 border-orange-300 bg-orange-50 text-orange-900">
-                      Ca 12h Ngày (08:00–20:00): 435k
+                    <Badge
+                      variant="outline"
+                      className="text-sm py-1 border-red-300 bg-red-50 text-red-900"
+                    >
+                      Ca 3 (22:00–06:00): 280k
                     </Badge>
-                    <Badge variant="outline" className="text-sm py-1 border-red-300 bg-red-50 text-red-900">
-                      Ca 12h Đêm (20:00–08:00): 500k
+                    <Badge
+                      variant="outline"
+                      className="text-sm py-1 border-blue-300 bg-blue-50 text-blue-900"
+                    >
+                      Ca 4 (18:00–22:00): 125k
+                    </Badge>
+                    <Badge
+                      variant="outline"
+                      className="text-sm py-1 border-emerald-300 bg-emerald-50 text-emerald-900"
+                    >
+                      Ca 5 (06:00–11:00): 155k
                     </Badge>
                   </div>
                 </div>
@@ -580,20 +594,23 @@ export default function HomePage() {
             </section>
           </div>
 
-          {/* CỘT PHẢI: POSTER CHÍNH THỨC AGARI × TECH-LINK */}
+          {/* CỘT PHẢI: HÌNH ẢNH KHO SW SOC VĨNH LONG */}
           <div className="lg:col-span-5">
             <div className="bg-white rounded-2xl overflow-hidden shadow-md border-2 border-red-100">
               <img
-                src="/tech-link-poster.jpg"
-                alt="Poster tuyển gấp Nhân viên Sản xuất / Kho Tech Link - KCX Tân Thuận Quận 7"
+                src="/sw-soc-vinh-long.jpg"
+                alt="Kho SPX Express SW SOC KCN Bình Minh, Vĩnh Long"
                 className="w-full h-auto object-cover"
               />
               <div className="p-4 bg-red-50 flex flex-col sm:flex-row items-center justify-between gap-3">
                 <span className="text-xs font-bold text-red-900">
                   📞 Zalo hỗ trợ đi làm ngay: 0586.482.344 (Gặp Tài)
                 </span>
-                <Link href="/ung-tuyen?job=tech-link-quan-7">
-                  <Button size="sm" className="bg-red-700 hover:bg-red-800 text-white font-bold">
+                <Link href="/ung-tuyen?job=agari-part-time">
+                  <Button
+                    size="sm"
+                    className="bg-red-700 hover:bg-red-800 text-white font-bold"
+                  >
                     Đăng ký ngay →
                   </Button>
                 </Link>
@@ -602,26 +619,26 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* ĐỊA ĐIỂM SECTION - TECH LINK KCX TÂN THUẬN, QUẬN 7 */}
+        {/* ĐỊA ĐIỂM SECTION - SW SOC KCN BÌNH MINH, VĨNH LONG */}
         <section className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 mb-16 flex flex-col md:flex-row">
           <div className="p-8 md:p-12 md:w-1/2 flex flex-col justify-center bg-gray-900 text-white">
             <h2 className="text-2xl font-bold uppercase mb-4 flex items-center gap-2">
               <MapPin className="text-red-500" />
-              Địa điểm làm việc (Tech Link)
+              Địa điểm làm việc (SW SOC)
             </h2>
             <p className="text-lg font-bold text-yellow-300 mb-2">
-              Công ty Tech Link (TECH-LINK SILICONES VN)
+              Kho SPX Express – SW SOC KCN Bình Minh
             </p>
             <p className="text-base text-gray-300 leading-relaxed">
-              Số 05B-07A Đường Số 15,
+              Lô 01, kho số A01, Khu Công Nghiệp Bình Minh,
               <br />
-              Khu Chế Xuất Tân Thuận,
+              Ấp Mỹ Lợi, Xã Mỹ Hòa,
               <br />
-              Quận 7, TP. Hồ Chí Minh.
+              Thị xã Bình Minh, Tỉnh Vĩnh Long.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a
-                href="https://maps.app.goo.gl/ZnSUhrRePnwTKrEH8?g_st=ic"
+                href="https://maps.google.com/?cid=88199021133819884"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white text-sm font-bold px-4 py-2.5 rounded-full transition"
@@ -629,7 +646,7 @@ export default function HomePage() {
                 <MapPin size={15} />
                 Mở Google Maps chỉ đường
               </a>
-              <Link href="/ung-tuyen?job=tech-link-quan-7">
+              <Link href="/ung-tuyen?job=agari-part-time">
                 <Button className="bg-yellow-400 hover:bg-yellow-500 text-red-950 font-black rounded-full px-5">
                   Ứng tuyển ngay
                 </Button>
@@ -638,7 +655,7 @@ export default function HomePage() {
           </div>
           <div className="md:w-1/2 h-72 md:h-auto relative min-h-[320px]">
             <iframe
-              src="https://maps.google.com/maps?q=Tech+Link+Silicones+Khu+Che+Xuat+Tan+Thuan+Quan+7&output=embed&z=16"
+              src="https://maps.google.com/maps?q=KCN+Binh+Minh+Vinh+Long&output=embed&z=15"
               width="100%"
               height="100%"
               style={{ border: 0, minHeight: "320px" }}
@@ -648,7 +665,7 @@ export default function HomePage() {
               className="absolute inset-0 w-full h-full"
             />
             <a
-              href="https://maps.app.goo.gl/ZnSUhrRePnwTKrEH8?g_st=ic"
+              href="https://maps.google.com/?cid=88199021133819884"
               target="_blank"
               rel="noopener noreferrer"
               className="absolute bottom-3 right-3 bg-white text-gray-800 text-xs font-semibold px-3 py-2 rounded-full shadow-md hover:bg-gray-100 transition flex items-center gap-1 z-10"
@@ -662,12 +679,12 @@ export default function HomePage() {
 
       {/* STICKY BOTTOM CTA FOR MOBILE */}
       <div className="fixed bottom-0 left-0 w-full bg-white p-4 shadow-[0_-10px_20px_-10px_rgba(0,0,0,0.1)] md:hidden z-50">
-        <Link href="/ung-tuyen?job=tech-link-quan-7">
+        <Link href="/ung-tuyen?job=agari-part-time">
           <Button
             size="lg"
             className="w-full bg-red-700 hover:bg-red-800 text-white font-bold text-lg h-14 rounded-full"
           >
-            ỨNG TUYỂN TECH LINK NGAY
+            ĐĂNG KÝ ĐI LÀM NGAY
           </Button>
         </Link>
       </div>
@@ -681,7 +698,7 @@ export default function HomePage() {
               <p className="text-gray-400 text-sm leading-relaxed">
                 Hệ thống tuyển dụng nhân viên kho chuyên nghiệp.
                 <br />
-                KCN Bình Minh, Vĩnh Long.
+                SW SOC – KCN Bình Minh, Vĩnh Long.
               </p>
             </div>
             {/* Col 2: Contact */}
@@ -742,7 +759,7 @@ export default function HomePage() {
               <p className="text-gray-400 text-sm mb-4">
                 Điền form ứng tuyển online, chúng tôi sẽ liên hệ bạn sớm nhất!
               </p>
-              <Link href="/ung-tuyen">
+              <Link href="/ung-tuyen?job=agari-part-time">
                 <Button className="bg-red-700 hover:bg-red-600 text-white font-bold w-full">
                   ỨNG TUYỂN NGAY →
                 </Button>

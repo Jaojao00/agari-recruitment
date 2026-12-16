@@ -59,16 +59,14 @@ interface ChatMessageItem {
 }
 
 const QUICK_QUESTIONS = [
-  { label: "🔥 Tech Link Q.7", text: "Mình muốn ứng tuyển khu vực Tech Link Q.7" },
-  { label: "📍 TP.HCM SPX", text: "Mình muốn ứng tuyển khu vực TP.HCM SPX" },
   { label: "📍 Vĩnh Long Part-time", text: "Mình muốn ứng tuyển khu vực Vĩnh Long" },
+  { label: "📍 TP.HCM SPX", text: "Mình muốn ứng tuyển khu vực TP.HCM SPX" },
   { label: "📋 Kiểm tra hồ sơ", text: "Kiểm tra trạng thái hồ sơ ứng tuyển của tôi" },
 ];
 
 const CHAT_PROVINCE_OPTIONS = [
-  "TP.HCM – Tech Link (KCX Tân Thuận, Q.7)",
+  "Vĩnh Long (SW SOC – Part-time KCN Bình Minh)",
   "TP.HCM – Kho SPX (Bình Tân / Tân Phú / 19 Hub)",
-  "Vĩnh Long (Part-time KCN Bình Minh)",
   "Cần Thơ",
   "Sóc Trăng",
   "Đồng Tháp",

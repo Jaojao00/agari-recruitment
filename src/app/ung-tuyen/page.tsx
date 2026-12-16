@@ -95,8 +95,11 @@ const jobOptions = {
       "Khu vực Long Thới, Cần Thơ hiện đang tạm ngưng tuyển dụng. Vui lòng tham khảo các vị trí đang mở tuyển tại Tech Link Q.7, TP.HCM SPX hoặc Part-time Vĩnh Long.",
   },
   "tech-link-quan-7": {
-    title: "Nhân viên Sản xuất / Kho Tech Link – KCX Tân Thuận, Quận 7",
-    schedule: "Ca 8h (300k–350k) | Ca 12h (435k–500k) • Bao cơm • Lương tuần Thứ 6",
+    title: "Nhân viên Sản xuất / Kho Tech Link – KCX Tân Thuận, Quận 7 - [ĐÃ NGƯNG TUYỂN]",
+    schedule: "Đã ngưng nhận hồ sơ",
+    isPaused: true,
+    pauseNotice:
+      "Dự án Tech Link Quận 7 hiện đã ngưng tuyển dụng. Vui lòng tham khảo vị trí Part-time Vĩnh Long (SW SOC KCN Bình Minh) hoặc SPX TP.HCM.",
   },
 } as const;
 

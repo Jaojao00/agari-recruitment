@@ -60,13 +60,12 @@ const QUICK_APPLY_JOBS: Array<{
   isPaused?: boolean;
 }> = [
   {
-    jobId: "tech-link-quan-7",
-    title: "Nhân viên Sản xuất / Kho TECH LINK – KCX Tân Thuận, Quận 7",
-    salary: "300.000 – 500.000 VNĐ / Ca (Lương tuần Thứ 6)",
-    location:
-      "Công ty Tech Link: Số 05B-07A Đường Số 15, KCX Tân Thuận, Quận 7, TP.HCM",
-    schedule: "Ca 12 tiếng Ngày (08:00 - 20:00) • 435.000 VNĐ/Ca",
-    badge: "🔥 Dự án mới • Q.7 TP.HCM • Bao cơm",
+    jobId: "agari-part-time",
+    title: "Nhân viên kho Part-time (SW SOC - Vĩnh Long)",
+    salary: "125.000 - 280.000 VNĐ/ca",
+    location: "SW SOC - KCN BÌNH MINH VINH LONG",
+    schedule: "Ca 1: 06:00 - 15:00",
+    badge: "Vĩnh Long • Part-time • Lương tuần Thứ 6",
   },
   {
     jobId: "hcm-binh-tan",
@@ -85,14 +84,6 @@ const QUICK_APPLY_JOBS: Array<{
       "Quận Tân Phú (Tuyển chính): 549/32 Tân Kỳ Tân Quý, P. Bình Hưng Hòa B, Q. Bình Tân",
     schedule: "Xoay ca luân chuyển (5 ca làm việc chính)",
     badge: "TP.HCM • Tuyển chính (SL: 1)",
-  },
-  {
-    jobId: "agari-part-time",
-    title: "Nhân viên kho Part-time (Thời vụ)",
-    salary: "125.000 - 280.000 VNĐ/ca",
-    location: "SW SOC - KCN BÌNH MINH VINH LONG",
-    schedule: "Ca 1: 06:00 - 15:00",
-    badge: "Vĩnh Long • Part-time • Lương tuần Thứ 6",
   },
 ];
 

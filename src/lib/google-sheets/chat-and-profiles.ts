@@ -689,10 +689,9 @@ function buildAreaPickerPrompt(candidateName: string, topicHint?: string): strin
 
   return (
     `${intro}\n\n` +
-    `1️⃣ Tech Link Q.7 (KCX Tân Thuận, TP.HCM – 300k–500k/ca, bao cơm, lương tuần Thứ 6)\n` +
-    `2️⃣ TP.HCM SPX (Q. Bình Tân, Q. Tân Phú & 19 Hub – 10.5M–12.5M/tháng)\n` +
-    `3️⃣ Vĩnh Long Part-time (SW SOC KCN Bình Minh – 125k–280k/ca, đăng ký lịch tuần)\n\n` +
-    `ℹ️ Lưu ý: Các khu vực Cần Thơ, Sóc Trăng, Đồng Tháp và Vĩnh Long Full-time hiện đang tạm ngưng tuyển (đã đủ chỉ tiêu).\n` +
+    `1️⃣ Vĩnh Long Part-time (SW SOC KCN Bình Minh – 125k–280k/ca, đăng ký lịch tuần)\n` +
+    `2️⃣ TP.HCM SPX (Q. Bình Tân, Q. Tân Phú & 19 Hub – 10.5M–12.5M/tháng)\n\n` +
+    `ℹ️ Lưu ý: Các khu vực Tech Link Q.7, Cần Thơ, Sóc Trăng, Đồng Tháp và Vĩnh Long Full-time hiện đang tạm ngưng tuyển (đã đủ chỉ tiêu).\n` +
     `👉 Hãy bấm nút khu vực bên dưới hoặc nhắn tên khu vực bạn quan tâm nhé!`
   );
 }
@@ -785,23 +784,16 @@ export async function generateSmartAutoReply(params: {
     norm.includes("lap vo") ||
     norm.includes("sa dec");
 
-  // 1a. TECH LINK Q.7
+  // 1a. TECH LINK Q.7 (TẠM NGƯNG TUYỂN)
   if (isTechLink) {
-    const ageNote = buildAgeFeedback(norm, 40);
+    const ageNote = buildAgeFeedback(norm, 35);
     return (
-      `🔥 THÔNG TIN CHI TIẾT DỰ ÁN TECH LINK – KCX TÂN THUẬN, QUẬN 7 (ĐANG TUYỂN GẤP):\n` +
+      `⚠️ Chào ${params.candidateName}, dự án **Tech Link – KCX Tân Thuận, Quận 7** hiện đã tạm ngưng nhận hồ sơ mới.\n` +
       ageNote +
-      `\n💰 MỨC LƯƠNG THEO CA (Nhận lương tuần uy tín vào Thứ 6):\n` +
-      `• Ca 8 tiếng Ngày: 300.000 VNĐ / Ca\n` +
-      `• Ca 8 tiếng Đêm: 350.000 VNĐ / Ca\n` +
-      `• Ca 12 tiếng Ngày (08:00 – 20:00): 435.000 VNĐ / Ca\n` +
-      `• Ca 12 tiếng Đêm (20:00 – 08:00): 500.000 VNĐ / Ca\n` +
-      `🎁 Đãi ngộ: BAO CƠM theo ca • Có nhận làm Part-time đăng ký lịch theo tuần • Nghỉ 1 tiếng 30 phút/ca (chia 2 lần).\n\n` +
-      `📦 Công việc: Kho linh kiện ô tô, nhựa gia dụng, đóng gói, đổ khuôn, kiểm tra sản phẩm... được hướng dẫn cụ thể từ A–Z.\n` +
-      `🪪 Yêu cầu & Hồ sơ: Biết đọc viết, không cận thị, mặc quần dài, không mang điện thoại vào xưởng. Chỉ cần CCCD photo (hoàn tiền photo vào kỳ lương) + VNeID mức 2 & SMS chính chủ.\n\n` +
-      `📍 Địa điểm: Công ty Tech Link – Số 05B-07A Đường Số 15, KCX Tân Thuận, Quận 7, TP.HCM.\n` +
-      `👉 Nộp hồ sơ nhanh: https://agari-recruitment.vercel.app/ung-tuyen?job=tech-link-quan-7\n` +
-      `📞 Zalo hỗ trợ đi làm ngay: 0586.482.344 (Gặp Tài)`
+      `\n🔥 Hiện AGARI đang tuyển gấp & đi làm ngay tại các vị trí sau:\n` +
+      `1️⃣ Vĩnh Long Part-time (SW SOC – KCN Bình Minh): 125k–280k/ca, đăng ký lịch tuần, lương Thứ 6.\n` +
+      `2️⃣ TP.HCM SPX (Bình Tân, Tân Phú & 19 Hub): 10.5M–12.5M/tháng, đóng đủ BHXH.\n\n` +
+      `👉 Bạn có muốn ứng tuyển vị trí nào trong 2 khu vực trên không? Hoặc nhắn Zalo HR: 0586.482.344 (Gặp Tài) để được hỗ trợ ngay!`
     );
   }
 
@@ -812,10 +804,9 @@ export async function generateSmartAutoReply(params: {
       `⚠️ Chào ${params.candidateName}, khu vực **Sóc Trăng** hiện đã tuyển đủ chỉ tiêu và đang **tạm ngưng nhận hồ sơ mới**.\n` +
       ageNote +
       `\n🔥 Hiện AGARI đang tuyển gấp & đi làm ngay tại các khu vực sau:\n` +
-      `1️⃣ Tech Link Q.7 (KCX Tân Thuận, TP.HCM): 300k–500k/ca, bao cơm, lương tuần Thứ 6.\n` +
-      `2️⃣ TP.HCM SPX (Bình Tân, Tân Phú & 19 Hub): 10.5M – 12.5M/tháng, đóng đủ BHXH.\n` +
-      `3️⃣ Vĩnh Long Part-time (KCN Bình Minh): 125k – 280k/ca, đăng ký lịch tuần.\n\n` +
-      `👉 Bạn có muốn tìm hiểu khu vực nào trong 3 vị trí trên không? Hoặc nhắn Zalo HR: 0586.482.344 (Gặp Tài) để được lưu thông tin khi Sóc Trăng mở đợt mới nhé!`
+      `1️⃣ Vĩnh Long Part-time (SW SOC – KCN Bình Minh): 125k – 280k/ca, đăng ký lịch tuần.\n` +
+      `2️⃣ TP.HCM SPX (Bình Tân, Tân Phú & 19 Hub): 10.5M – 12.5M/tháng, đóng đủ BHXH.\n\n` +
+      `👉 Bạn có muốn tìm hiểu khu vực nào trong 2 vị trí trên không? Hoặc nhắn Zalo HR: 0586.482.344 (Gặp Tài) để được lưu thông tin khi Sóc Trăng mở đợt mới nhé!`
     );
   }
 
@@ -827,7 +818,7 @@ export async function generateSmartAutoReply(params: {
       ageNote +
       `\n🔥 Nếu bạn ở gần khu vực **KCN Bình Minh, Vĩnh Long** (chỉ qua cầu Cần Thơ), AGARI đang mở tuyển **Part-time linh hoạt (125k – 280k/ca, trả lương Thứ 6 hàng tuần)**!\n` +
       `👉 Đăng ký Part-time Vĩnh Long: https://agari-recruitment.vercel.app/ung-tuyen?job=agari-part-time\n` +
-      `🔥 Hoặc tham khảo các dự án đang tuyển gấp tại TP.HCM: **Tech Link Q.7 (300k–500k/ca, bao cơm)** & **SPX TP.HCM (10.5M–12.5M/tháng)**.\n` +
+      `🔥 Hoặc tham khảo vị trí chính thức **SPX TP.HCM (10.5M–12.5M/tháng)**.\n` +
       `📞 Zalo HR: 0586.482.344 (Gặp Tài)`
     );
   }
@@ -889,9 +880,8 @@ export async function generateSmartAutoReply(params: {
   ) {
     return (
       `🪪 Hồ sơ khi đi phỏng vấn & nhận việc rất đơn giản:\n` +
-      `• Kho SPX (TP.HCM, Sóc Trăng, Cần Thơ, Vĩnh Long): Mang theo CCCD gắn chip bản gốc và cài VNeID Mức 2.\n` +
-      `• Dự án Tech Link (KCX Tân Thuận, Q.7): Chỉ cần CCCD photo (hoàn tiền photo vào kỳ lương) + VNeID Mức 2 & SMS chính chủ.\n\n` +
-      `👉 Bạn muốn ứng tuyển khu vực nào (Tech Link Q.7 / TP.HCM SPX / Sóc Trăng / Cần Thơ / Vĩnh Long)? Nhắn tên khu vực để trợ lý gửi chi tiết nhé!`
+      `• Kho SPX (Vĩnh Long SW SOC & TP.HCM): Mang theo CCCD gắn chip bản gốc và cài VNeID Mức 2.\n\n` +
+      `👉 Bạn muốn ứng tuyển khu vực nào (Vĩnh Long Part-time / TP.HCM SPX)? Nhắn tên khu vực để trợ lý gửi chi tiết nhé!`
     );
   }
 
