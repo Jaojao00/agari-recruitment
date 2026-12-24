@@ -13,6 +13,7 @@ import {
   ChevronRight
 } from "lucide-react";
 import { getApplicationsFromSheet } from "@/lib/google-sheets";
+import RecruitmentDateComparison from "@/components/admin/RecruitmentDateComparison";
 
 export const dynamic = "force-dynamic";
 
@@ -373,6 +374,9 @@ export default async function AdminDashboard() {
         </div>
 
       </div>
+
+      {/* 5. SO SÁNH TUYỂN DỤNG GIỮA CÁC NGÀY */}
+      <RecruitmentDateComparison mode="compact" />
     </div>
   );
 }

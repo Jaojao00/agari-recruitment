@@ -9,7 +9,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { APPLICATION_STATUS_OPTIONS } from "@/lib/constants/application-status";
+import {
+  APPLICATION_STATUS_OPTIONS,
+  getApplicationStatusLabel,
+} from "@/lib/constants/application-status";
+import RecruitmentDateComparison from "@/components/admin/RecruitmentDateComparison";
 
 export default function ReportsPage() {
   const [status, setStatus] = useState("ALL");
@@ -37,7 +41,11 @@ export default function ReportsPage() {
               onValueChange={(val) => setStatus(val || "")}
             >
               <SelectTrigger>
-                <SelectValue placeholder="Tất cả trạng thái" />
+                <SelectValue>
+                  {status === "ALL"
+                    ? "Tất cả trạng thái"
+                    : getApplicationStatusLabel(status)}
+                </SelectValue>
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="ALL">Tất cả trạng thái</SelectItem>
@@ -63,6 +71,8 @@ export default function ReportsPage() {
           </p>
         </div>
       </div>
+
+      <RecruitmentDateComparison mode="full" />
     </div>
   );
 }

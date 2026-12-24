@@ -55,7 +55,7 @@ type SheetApplicationFields = {
   googleSheetSyncStatus?: string;
 };
 
-type SheetApplication = SheetApplicationFields & {
+export type SheetApplication = SheetApplicationFields & {
   id: string;
   applicationId: string;
   status: string;
