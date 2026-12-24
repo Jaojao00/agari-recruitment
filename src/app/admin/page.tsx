@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { getApplicationsFromSheet } from "@/lib/google-sheets";
 import RecruitmentDateComparison from "@/components/admin/RecruitmentDateComparison";
+import ReferralAnalyticsSection from "@/components/admin/ReferralAnalyticsSection";
 
 export const dynamic = "force-dynamic";
 
@@ -377,6 +378,9 @@ export default async function AdminDashboard() {
 
       {/* 5. SO SÁNH TUYỂN DỤNG GIỮA CÁC NGÀY */}
       <RecruitmentDateComparison mode="compact" />
+
+      {/* 6. THỐNG KÊ GIỚI THIỆU NHÂN SỰ (MINH BẠCH) */}
+      <ReferralAnalyticsSection mode="compact" />
     </div>
   );
 }

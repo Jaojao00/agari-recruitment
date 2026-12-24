@@ -14,6 +14,7 @@ import {
   getApplicationStatusLabel,
 } from "@/lib/constants/application-status";
 import RecruitmentDateComparison from "@/components/admin/RecruitmentDateComparison";
+import ReferralAnalyticsSection from "@/components/admin/ReferralAnalyticsSection";
 
 export default function ReportsPage() {
   const [status, setStatus] = useState("ALL");
@@ -73,6 +74,8 @@ export default function ReportsPage() {
       </div>
 
       <RecruitmentDateComparison mode="full" />
+
+      <ReferralAnalyticsSection mode="full" />
     </div>
   );
 }
