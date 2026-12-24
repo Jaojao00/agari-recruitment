@@ -27,6 +27,12 @@ export default function HomePage() {
             >
               ⚡ Hồ sơ Online
             </Link>
+            <Link
+              href="/gioi-thieu"
+              className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold text-xs transition whitespace-nowrap"
+            >
+              🎁 Giới thiệu bạn bè
+            </Link>
           </div>
           <nav className="hidden md:flex gap-6 text-sm font-medium">
             <Link href="#luong" className="hover:text-yellow-300 transition">

@@ -18,6 +18,7 @@ import {
   UserCheck,
   MessageSquare,
   Download,
+  Gift,
 } from "lucide-react";
 
 interface BeforeInstallPromptEvent extends Event {
@@ -95,6 +96,11 @@ function AdminSidebar({
       name: "Theo dõi ứng viên",
       path: "/admin/tracking",
       icon: <UserCheck size={20} />,
+    },
+    {
+      name: "Giới thiệu nhân sự",
+      path: "/admin/referrals",
+      icon: <Gift size={20} />,
     },
     {
       name: "Báo cáo",
