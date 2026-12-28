@@ -401,8 +401,8 @@ export default function MeKongApplications({ jobIdFilter = "lap-vo-dong-thap,tho
                 <TableRow>
                   <TableHead>Mã hồ sơ</TableHead>
                   <TableHead>Vị trí</TableHead>
-                  <TableHead>Họ và tên</TableHead>
                   <TableHead>Mã Ops</TableHead>
+                  <TableHead>Họ và tên</TableHead>
                   <TableHead>Ngày sinh</TableHead>
                   <TableHead>Số CCCD</TableHead>
                   <TableHead>Số điện thoại</TableHead>
@@ -429,10 +429,10 @@ export default function MeKongApplications({ jobIdFilter = "lap-vo-dong-thap,tho
                         ) : null}
                       </div>
                     </TableCell>
+                    <TableCell className="font-mono text-sm text-gray-700">{app.opsCode || "-"}</TableCell>
                     <TableCell className="font-semibold">
                       {app.fullName}
                     </TableCell>
-                    <TableCell className="font-mono text-sm text-gray-700">{app.opsCode || "-"}</TableCell>
                     <TableCell>{app.dateOfBirth || "-"}</TableCell>
                     <TableCell>
                       <button
