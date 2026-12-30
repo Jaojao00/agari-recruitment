@@ -162,85 +162,85 @@ export default async function AdminDashboard() {
   );
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500 pb-12">
+    <div className="space-y-4 md:space-y-8 animate-in fade-in duration-500 pb-6 md:pb-12">
       
       {/* 1. HEADER SECTION */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-        <div className="flex items-center gap-4">
-          <div className="w-14 h-14 bg-gradient-to-br from-red-600 to-red-800 text-white rounded-2xl flex items-center justify-center shadow-lg shadow-red-600/20">
-            <TrendingUp size={28} />
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 md:gap-4 bg-white p-4 md:p-6 rounded-2xl shadow-sm border border-slate-100">
+        <div className="flex items-center gap-3 md:gap-4">
+          <div className="w-11 h-11 md:w-14 md:h-14 bg-gradient-to-br from-red-600 to-red-800 text-white rounded-xl md:rounded-2xl flex items-center justify-center shadow-lg shadow-red-600/20 shrink-0">
+            <TrendingUp className="w-5 h-5 md:w-7 md:h-7" />
           </div>
           <div>
-            <h1 className="text-2xl font-black text-slate-900 tracking-tight">
+            <h1 className="text-lg md:text-2xl font-black text-slate-900 tracking-tight leading-tight">
               Tổng quan Dashboard
             </h1>
-            <p className="text-sm font-medium text-slate-500 mt-0.5">
+            <p className="text-xs md:text-sm font-medium text-slate-500 mt-0.5">
               Thống kê nhanh tình hình tuyển dụng
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-3 w-full md:w-auto">
-          <div className="flex-1 md:flex-none flex items-center bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-600 cursor-default">
-            <Calendar className="mr-2 h-4 w-4 text-slate-400" />
-            <span className="font-medium mr-2">Thời gian:</span> 
-            <span className="font-bold text-slate-800">Tất cả thời gian</span>
+        <div className="flex items-center gap-2 md:gap-3 w-full md:w-auto">
+          <div className="flex-1 md:flex-none flex items-center justify-center md:justify-start bg-slate-50 border border-slate-200 rounded-xl px-3 md:px-4 py-2 md:py-2.5 text-xs md:text-sm text-slate-600 cursor-default whitespace-nowrap overflow-hidden">
+            <Calendar className="mr-1.5 md:mr-2 h-3.5 w-3.5 md:h-4 md:w-4 text-slate-400 shrink-0" />
+            <span className="font-medium mr-1.5 hidden sm:inline">Thời gian:</span> 
+            <span className="font-bold text-slate-800 truncate">Tất cả thời gian</span>
           </div>
-          <button className="flex items-center justify-center bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm hover:bg-slate-50 hover:text-red-600 transition-colors">
-            <RefreshCw className="mr-2 h-4 w-4" />
+          <button className="flex items-center justify-center bg-white border border-slate-200 rounded-xl px-3 md:px-4 py-2 md:py-2.5 text-xs md:text-sm font-bold text-slate-700 shadow-sm hover:bg-slate-50 hover:text-red-600 transition-colors whitespace-nowrap shrink-0">
+            <RefreshCw className="mr-1.5 md:mr-2 h-3.5 w-3.5 md:h-4 md:w-4" />
             Làm mới
           </button>
         </div>
       </div>
 
       {/* 2. KPI CARDS */}
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
         
         {/* TOTAL */}
-        <div className="bg-[#FFF4F4] rounded-2xl p-6 relative overflow-hidden border border-red-100 transition-transform hover:-translate-y-1 duration-200">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-12 h-12 rounded-full bg-red-500 text-white flex items-center justify-center shadow-md shadow-red-500/20">
-              <Users size={22} />
+        <div className="bg-[#FFF4F4] rounded-2xl p-3.5 md:p-6 relative overflow-hidden border border-red-100 transition-transform hover:-translate-y-1 duration-200">
+          <div className="flex items-center gap-2.5 md:gap-4 mb-2 md:mb-4">
+            <div className="w-9 h-9 md:w-12 md:h-12 rounded-full bg-red-500 text-white flex items-center justify-center shadow-md shadow-red-500/20 shrink-0">
+              <Users className="w-4 h-4 md:w-[22px] md:h-[22px]" />
             </div>
-            <span className="font-bold text-slate-800">Tổng ứng viên</span>
+            <span className="font-bold text-xs md:text-base text-slate-800 leading-tight">Tổng ứng viên</span>
           </div>
-          <div className="text-4xl font-black text-slate-900 mb-2 relative z-10">{total}</div>
-          <Users className="absolute -bottom-6 -right-6 w-32 h-32 text-red-500/10 pointer-events-none" strokeWidth={1} />
+          <div className="text-2xl md:text-4xl font-black text-slate-900 md:mb-2 relative z-10">{total}</div>
+          <Users className="absolute -bottom-4 -right-4 md:-bottom-6 md:-right-6 w-20 h-20 md:w-32 md:h-32 text-red-500/10 pointer-events-none" strokeWidth={1} />
         </div>
 
         {/* NEW */}
-        <div className="bg-[#F0F7FF] rounded-2xl p-6 relative overflow-hidden border border-blue-100 transition-transform hover:-translate-y-1 duration-200">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-12 h-12 rounded-full bg-blue-500 text-white flex items-center justify-center shadow-md shadow-blue-500/20">
-              <FileText size={22} />
+        <div className="bg-[#F0F7FF] rounded-2xl p-3.5 md:p-6 relative overflow-hidden border border-blue-100 transition-transform hover:-translate-y-1 duration-200">
+          <div className="flex items-center gap-2.5 md:gap-4 mb-2 md:mb-4">
+            <div className="w-9 h-9 md:w-12 md:h-12 rounded-full bg-blue-500 text-white flex items-center justify-center shadow-md shadow-blue-500/20 shrink-0">
+              <FileText className="w-4 h-4 md:w-[22px] md:h-[22px]" />
             </div>
-            <span className="font-bold text-slate-800">Hồ sơ mới</span>
+            <span className="font-bold text-xs md:text-base text-slate-800 leading-tight">Hồ sơ mới</span>
           </div>
-          <div className="text-4xl font-black text-slate-900 mb-2 relative z-10">{newApps}</div>
-          <FileText className="absolute -bottom-6 -right-6 w-32 h-32 text-blue-500/10 pointer-events-none" strokeWidth={1} />
+          <div className="text-2xl md:text-4xl font-black text-slate-900 md:mb-2 relative z-10">{newApps}</div>
+          <FileText className="absolute -bottom-4 -right-4 md:-bottom-6 md:-right-6 w-20 h-20 md:w-32 md:h-32 text-blue-500/10 pointer-events-none" strokeWidth={1} />
         </div>
 
         {/* PASSED */}
-        <div className="bg-[#F0FDF4] rounded-2xl p-6 relative overflow-hidden border border-green-100 transition-transform hover:-translate-y-1 duration-200">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-12 h-12 rounded-full bg-green-500 text-white flex items-center justify-center shadow-md shadow-green-500/20">
-              <CheckCircle size={22} />
+        <div className="bg-[#F0FDF4] rounded-2xl p-3.5 md:p-6 relative overflow-hidden border border-green-100 transition-transform hover:-translate-y-1 duration-200">
+          <div className="flex items-center gap-2.5 md:gap-4 mb-2 md:mb-4">
+            <div className="w-9 h-9 md:w-12 md:h-12 rounded-full bg-green-500 text-white flex items-center justify-center shadow-md shadow-green-500/20 shrink-0">
+              <CheckCircle className="w-4 h-4 md:w-[22px] md:h-[22px]" />
             </div>
-            <span className="font-bold text-slate-800">Đã trúng tuyển</span>
+            <span className="font-bold text-xs md:text-base text-slate-800 leading-tight">Đã trúng tuyển</span>
           </div>
-          <div className="text-4xl font-black text-slate-900 mb-2 relative z-10">{hired}</div>
-          <CheckCircle className="absolute -bottom-6 -right-6 w-32 h-32 text-green-500/10 pointer-events-none" strokeWidth={1} />
+          <div className="text-2xl md:text-4xl font-black text-slate-900 md:mb-2 relative z-10">{hired}</div>
+          <CheckCircle className="absolute -bottom-4 -right-4 md:-bottom-6 md:-right-6 w-20 h-20 md:w-32 md:h-32 text-green-500/10 pointer-events-none" strokeWidth={1} />
         </div>
 
         {/* EXPIRED */}
-        <div className="bg-[#FFF8F0] rounded-2xl p-6 relative overflow-hidden border border-orange-100 transition-transform hover:-translate-y-1 duration-200">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-12 h-12 rounded-full bg-orange-400 text-white flex items-center justify-center shadow-md shadow-orange-500/20">
-              <Clock3 size={22} />
+        <div className="bg-[#FFF8F0] rounded-2xl p-3.5 md:p-6 relative overflow-hidden border border-orange-100 transition-transform hover:-translate-y-1 duration-200">
+          <div className="flex items-center gap-2.5 md:gap-4 mb-2 md:mb-4">
+            <div className="w-9 h-9 md:w-12 md:h-12 rounded-full bg-orange-400 text-white flex items-center justify-center shadow-md shadow-orange-500/20 shrink-0">
+              <Clock3 className="w-4 h-4 md:w-[22px] md:h-[22px]" />
             </div>
-            <span className="font-bold text-slate-800">Hết hạn</span>
+            <span className="font-bold text-xs md:text-base text-slate-800 leading-tight">Hết hạn</span>
           </div>
-          <div className="text-4xl font-black text-slate-900 mb-2 relative z-10">{expired}</div>
-          <Clock3 className="absolute -bottom-6 -right-6 w-32 h-32 text-orange-500/10 pointer-events-none" strokeWidth={1} />
+          <div className="text-2xl md:text-4xl font-black text-slate-900 md:mb-2 relative z-10">{expired}</div>
+          <Clock3 className="absolute -bottom-4 -right-4 md:-bottom-6 md:-right-6 w-20 h-20 md:w-32 md:h-32 text-orange-500/10 pointer-events-none" strokeWidth={1} />
         </div>
       </div>
 

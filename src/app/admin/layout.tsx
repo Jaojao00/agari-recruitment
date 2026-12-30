@@ -433,10 +433,10 @@ function AdminHeader({
         <Link
           href="/admin/chat"
           title="Mở trang Chat trực tuyến với ứng viên"
-          className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 transition text-xs font-bold"
+          className="hidden sm:flex relative items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 transition text-xs font-bold"
         >
           <MessageSquare size={17} />
-          <span className="hidden sm:inline">Chat Ứng viên</span>
+          <span>Chat Ứng viên</span>
           {unreadChatCount > 0 && (
             <span className="min-w-5 h-5 px-1 rounded-full bg-yellow-400 text-red-950 font-black text-[11px] flex items-center justify-center">
               {unreadChatCount}
@@ -644,7 +644,7 @@ function AdminGuard({ children }: { children: React.ReactNode }) {
 
         {/* Mobile Bottom Navigation Bar */}
         {!isConsultant && (
-        <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] grid grid-cols-5 h-15">
+        <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_16px_rgba(15,23,42,0.08)] grid grid-cols-5 h-16">
           <Link
             href="/admin"
             className={`flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold ${
