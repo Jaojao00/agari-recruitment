@@ -146,18 +146,17 @@ function ApplicationsContent() {
   }
 
   return (
-    <div className="space-y-6 bg-white p-6 rounded-lg shadow-sm border border-gray-100">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <h1 className="text-2xl font-bold text-gray-900">
+    <div className="space-y-4 md:space-y-6 bg-white p-3.5 md:p-6 rounded-xl shadow-sm border border-gray-100">
+      <div className="flex items-center justify-between gap-2">
+        <h1 className="text-lg md:text-2xl font-bold text-gray-900">
           Quản lý hồ sơ ứng tuyển
         </h1>
-        <div className="flex items-center gap-2 text-sm text-gray-500">
-          Tổng cộng: <span className="font-bold text-gray-900">{total}</span> hồ
-          sơ
+        <div className="shrink-0 text-xs md:text-sm text-gray-500 bg-slate-100 px-2.5 py-1 rounded-full">
+          Tổng: <span className="font-bold text-gray-900">{total}</span>
         </div>
       </div>
 
-      <div className="flex flex-col md:flex-row gap-4">
+      <div className="flex flex-col sm:flex-row gap-2.5 md:gap-4">
         <div className="relative flex-1">
           <Search
             className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
@@ -194,7 +193,112 @@ function ApplicationsContent() {
         </div>
       </div>
 
-      <div className="border rounded-md">
+      {/* Mobile Card View (< md) */}
+      <div className="md:hidden space-y-2.5">
+        {loading ? (
+          <div className="flex justify-center py-12">
+            <Loader2 className="h-6 w-6 animate-spin text-gray-400" />
+          </div>
+        ) : data.length === 0 ? (
+          <div className="text-center py-12 text-sm text-gray-500 border rounded-xl">
+            Không tìm thấy ứng viên phù hợp.
+          </div>
+        ) : (
+          data.map((app) => (
+            <div
+              key={app.id}
+              className="border border-slate-200 rounded-xl p-3 bg-white shadow-xs space-y-2"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="text-xs font-bold text-red-700 shrink-0">
+                    {app.applicationId}
+                  </span>
+                  {app.opsCode ? (
+                    <span className="text-[11px] font-mono font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 truncate">
+                      {app.opsCode}
+                    </span>
+                  ) : null}
+                </div>
+                <Link href={`/admin/applications/${app.id}`} className="shrink-0">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-7 px-2 text-xs text-blue-600 hover:text-blue-800"
+                  >
+                    <Eye size={14} className="mr-1" /> Xem
+                  </Button>
+                </Link>
+              </div>
+
+              <div>
+                <div className="font-bold text-sm text-slate-900">
+                  {app.fullName}
+                </div>
+                <div className="text-xs text-slate-600 mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+                  <span className="font-medium text-slate-800">{app.phone}</span>
+                  <span>• {app.gender || "-"}</span>
+                  {app.dateOfBirth ? <span>• {app.dateOfBirth}</span> : null}
+                </div>
+              </div>
+
+              <div className="text-xs text-slate-600 bg-slate-50 rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="font-semibold text-slate-800 truncate">
+                    {(app.jobTitle === "Lao động phổ thông AGARI Part-time"
+                      ? "Nhân viên kho part-time"
+                      : app.jobTitle) || "Nhân viên kho - Ca xoay"}
+                  </div>
+                  {app.workSchedule ? (
+                    <div className="text-[11px] text-slate-500 truncate">
+                      {app.workSchedule}
+                    </div>
+                  ) : null}
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setRevealedCccd((current) => ({
+                      ...current,
+                      [app.id || ""]: !current[app.id || ""],
+                    }))
+                  }
+                  className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-500 shrink-0"
+                >
+                  <span>
+                    {revealedCccd[app.id || ""] ? app.cccd : maskCCCD(app.cccd)}
+                  </span>
+                  {revealedCccd[app.id || ""] ? <EyeOff size={13} /> : <Eye size={13} />}
+                </button>
+              </div>
+
+              <Select
+                value={app.status}
+                onValueChange={(value) => {
+                  if (value) {
+                    updateStatus(app, value as ApplicationStatus);
+                  }
+                }}
+                disabled={updatingStatus === app.id}
+              >
+                <SelectTrigger className="w-full h-9 text-xs">
+                  <SelectValue>{getStatusBadge(app.status)}</SelectValue>
+                </SelectTrigger>
+                <SelectContent>
+                  {APPLICATION_STATUS_OPTIONS.map((opt) => (
+                    <SelectItem key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          ))
+        )}
+      </div>
+
+      {/* Desktop Table View (>= md) */}
+      <div className="hidden md:block border rounded-md">
         <Table>
           <TableHeader>
             <TableRow>
