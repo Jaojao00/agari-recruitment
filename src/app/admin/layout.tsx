@@ -1,8 +1,8 @@
 "use client";
 
 import { AuthProvider, useAuth } from "@/lib/auth/auth-context";
-import { useRouter, usePathname } from "next/navigation";
-import { useEffect, useState, useCallback } from "react";
+import { useRouter, usePathname, useSearchParams } from "next/navigation";
+import { useEffect, useState, useCallback, Suspense } from "react";
 import Link from "next/link";
 import {
   LayoutDashboard,
@@ -19,6 +19,9 @@ import {
   MessageSquare,
   Download,
   Gift,
+  ChevronDown,
+  ChevronRight,
+  X,
 } from "lucide-react";
 
 interface BeforeInstallPromptEvent extends Event {
@@ -27,187 +30,317 @@ interface BeforeInstallPromptEvent extends Event {
 }
 import { Button } from "@/components/ui/button";
 
-function AdminSidebar({
+type NavSubItem = {
+  name: string;
+  jobId: string;
+  path: string;
+};
+
+type NavItem = {
+  name: string;
+  path: string;
+  icon: React.ReactNode;
+  badge?: number;
+  subItems?: NavSubItem[];
+};
+
+const APPLICATION_SUB_ITEMS: NavSubItem[] = [
+  {
+    name: "Part-time (Vĩnh Long)",
+    jobId: "agari-part-time",
+    path: "/admin/applications?jobId=agari-part-time",
+  },
+  {
+    name: "Bến Cát (Bình Dương)",
+    jobId: "ben-cat-binh-duong",
+    path: "/admin/applications?jobId=ben-cat-binh-duong",
+  },
+  {
+    name: "KV TP.HCM",
+    jobId: "hcm-fulltime,hcm-binh-tan,hcm-tan-phu,tech-link-quan-7",
+    path: "/admin/applications?jobId=hcm-fulltime,hcm-binh-tan,hcm-tan-phu,tech-link-quan-7",
+  },
+  {
+    name: "KV MeKong",
+    jobId: "lap-vo-dong-thap,thot-not-can-tho,long-thoi-can-tho",
+    path: "/admin/applications?jobId=lap-vo-dong-thap,thot-not-can-tho,long-thoi-can-tho",
+  },
+  {
+    name: "Full-time",
+    jobId: "spx-fulltime,long-thoi-can-tho",
+    path: "/admin/applications?jobId=spx-fulltime,long-thoi-can-tho",
+  },
+  {
+    name: "S-BPO (Tạm ngưng)",
+    jobId: "warehouse-rotating-shift,soc-trang",
+    path: "/admin/applications?jobId=warehouse-rotating-shift,soc-trang",
+  },
+  {
+    name: "Tech Link Q.7 (Tạm ngưng)",
+    jobId: "tech-link-quan-7",
+    path: "/admin/applications?jobId=tech-link-quan-7",
+  },
+];
+
+function AdminSidebarContent({
   isOpen,
+  onCloseMobile,
   unreadChatCount,
 }: {
   isOpen: boolean;
+  onCloseMobile: () => void;
   unreadChatCount: number;
 }) {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const activeJobId = searchParams.get("jobId") || "";
   const { logout, user, isConsultant } = useAuth();
+  const isApplicationsPage = pathname.startsWith("/admin/applications");
+  const [appsExpanded, setAppsExpanded] = useState(true);
 
-  const allNavItems = [
-    { name: "Dashboard", path: "/admin", icon: <LayoutDashboard size={20} /> },
+  useEffect(() => {
+    if (isApplicationsPage) {
+      setAppsExpanded(true);
+    }
+  }, [isApplicationsPage]);
+
+  const navGroups: { title: string; items: NavItem[] }[] = [
     {
-      name: "Chat Online & Hồ sơ",
-      path: "/admin/chat",
-      icon: <MessageSquare size={20} />,
-      badge: unreadChatCount,
+      title: "Tổng quan & CSKH",
+      items: [
+        { name: "Dashboard", path: "/admin", icon: <LayoutDashboard size={18} /> },
+        {
+          name: "Chat Online & Hồ sơ",
+          path: "/admin/chat",
+          icon: <MessageSquare size={18} />,
+          badge: unreadChatCount,
+        },
+      ],
     },
     {
-      name: "Hồ sơ ứng tuyển (Tất cả)",
-      path: "/admin/applications",
-      icon: <Users size={20} />,
+      title: "Quản lý ứng viên",
+      items: [
+        {
+          name: "Hồ sơ ứng tuyển",
+          path: "/admin/applications",
+          icon: <Users size={18} />,
+          subItems: APPLICATION_SUB_ITEMS,
+        },
+        {
+          name: "Theo dõi ứng viên",
+          path: "/admin/tracking",
+          icon: <UserCheck size={18} />,
+        },
+        {
+          name: "Giới thiệu nhân sự",
+          path: "/admin/referrals",
+          icon: <Gift size={18} />,
+        },
+      ],
     },
     {
-      name: "Mục S-BPO",
-      path: "/admin/applications?jobId=warehouse-rotating-shift,soc-trang",
-      icon: <Users size={20} />,
-      isSub: true,
-    },
-    {
-      name: "Mục Full-time",
-      path: "/admin/applications?jobId=spx-fulltime,long-thoi-can-tho",
-      icon: <Users size={20} />,
-      isSub: true,
-    },
-    {
-      name: "Mục Part-time",
-      path: "/admin/applications?jobId=agari-part-time",
-      icon: <Users size={20} />,
-      isSub: true,
-    },
-    {
-      name: "Mục KV MeKong",
-      path: "/admin/applications?jobId=lap-vo-dong-thap,thot-not-can-tho,long-thoi-can-tho",
-      icon: <Users size={20} />,
-      isSub: true,
-    },
-    {
-      name: "Mục Tech Link (Q.7)",
-      path: "/admin/applications?jobId=tech-link-quan-7",
-      icon: <Users size={20} />,
-      isSub: true,
-    },
-    {
-      name: "Mục Bến Cát (Bình Dương)",
-      path: "/admin/applications?jobId=ben-cat-binh-duong",
-      icon: <Users size={20} />,
-      isSub: true,
-    },
-    {
-      name: "Mục KV TP.HCM",
-      path: "/admin/applications?jobId=hcm-fulltime,hcm-binh-tan,hcm-tan-phu,tech-link-quan-7",
-      icon: <Users size={20} />,
-      isSub: true,
-    },
-    {
-      name: "Theo dõi ứng viên",
-      path: "/admin/tracking",
-      icon: <UserCheck size={20} />,
-    },
-    {
-      name: "Giới thiệu nhân sự",
-      path: "/admin/referrals",
-      icon: <Gift size={20} />,
-    },
-    {
-      name: "Báo cáo",
-      path: "/admin/reports",
-      icon: <FileSpreadsheet size={20} />,
-    },
-    {
-      name: "Quản lý tin tuyển dụng",
-      path: "/admin/jobs",
-      icon: <ClipboardList size={20} />,
-    },
-    {
-      name: "Khu vực tuyển dụng",
-      path: "/admin/locations",
-      icon: <MapPin size={20} />,
+      title: "Vận hành & Hệ thống",
+      items: [
+        {
+          name: "Báo cáo",
+          path: "/admin/reports",
+          icon: <FileSpreadsheet size={18} />,
+        },
+        {
+          name: "Quản lý tin tuyển dụng",
+          path: "/admin/jobs",
+          icon: <ClipboardList size={18} />,
+        },
+        {
+          name: "Khu vực tuyển dụng",
+          path: "/admin/locations",
+          icon: <MapPin size={18} />,
+        },
+      ],
     },
   ];
 
-  const navItems = isConsultant
-    ? allNavItems.filter((item) => item.path === "/admin/chat")
-    : allNavItems;
+  const filteredGroups = isConsultant
+    ? [
+        {
+          title: "CSKH",
+          items: navGroups[0].items.filter((i) => i.path === "/admin/chat"),
+        },
+      ]
+    : navGroups;
 
   return (
-    <div
-      className={`bg-[#0F172A] text-slate-300 min-h-screen shrink-0 shadow-xl z-30 transition-all duration-300 overflow-hidden ${
-        isOpen
-          ? "w-72 fixed md:relative inset-y-0 left-0"
-          : "w-0 hidden md:block md:w-0 md:relative"
-      }`}
-    >
-      <div className="w-72 flex flex-col h-full">
-        <div className="h-16 flex items-center px-6 bg-[#D90000] text-white font-black text-xl tracking-wider uppercase shrink-0">
-          AGARI{" "}
-          <span className="font-light ml-2 text-sm tracking-widest">ADMIN</span>
-        </div>
-
-        <div className="flex-1 py-8 overflow-y-auto custom-scrollbar">
-          <nav className="space-y-1.5 px-4">
-            {navItems.map((item) => {
-              const isApplicationsPage =
-                pathname.startsWith("/admin/applications");
-              if (item.isSub && !isApplicationsPage) {
-                return null;
-              }
-              const isExactPath = item.path.includes("?")
-                ? false
-                : pathname === item.path;
-              const isSubPath =
-                item.path !== "/admin" &&
-                !item.path.includes("?") &&
-                pathname.startsWith(item.path);
-              const isActive = isExactPath || isSubPath;
-
-              return (
-                <Link key={item.name} href={item.path}>
-                  <span
-                    className={`flex items-center justify-between gap-3 px-4 py-3 rounded-xl transition-all duration-200 font-medium whitespace-nowrap ${
-                      item.isSub ? "ml-8 text-sm py-2" : ""
-                    } ${
-                      isActive
-                        ? "bg-[#D90000] text-white shadow-lg shadow-red-900/50"
-                        : "text-slate-400 hover:bg-slate-800 hover:text-slate-100"
-                    }`}
-                  >
-                    <span className="flex items-center gap-3">
-                      {!item.isSub && item.icon}
-                      {item.name}
-                    </span>
-                    {typeof item.badge === "number" && item.badge > 0 && (
-                      <span className="min-w-5 h-5 px-1.5 rounded-full bg-yellow-400 text-red-950 font-black text-xs flex items-center justify-center">
-                        {item.badge}
-                      </span>
-                    )}
-                  </span>
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
-
-        <div className="p-5 border-t border-slate-800/50 bg-[#0B1120] shrink-0">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold shadow-inner">
-              {user?.email?.charAt(0).toUpperCase()}
+    <>
+      {isOpen && (
+        <div
+          onClick={onCloseMobile}
+          className="fixed inset-0 bg-black/50 backdrop-blur-[1px] z-20 md:hidden"
+        />
+      )}
+      <aside
+        className={`bg-[#0F172A] text-slate-300 min-h-screen shrink-0 shadow-xl z-30 transition-all duration-300 overflow-hidden ${
+          isOpen
+            ? "w-64 fixed md:relative inset-y-0 left-0"
+            : "w-0 hidden md:block md:w-0 md:relative"
+        }`}
+      >
+        <div className="w-64 flex flex-col h-full">
+          <div className="h-14 md:h-16 flex items-center justify-between px-5 bg-[#D90000] text-white font-black text-lg tracking-wider uppercase shrink-0">
+            <div>
+              AGARI{" "}
+              <span className="font-light ml-1 text-xs tracking-widest opacity-90">
+                ADMIN
+              </span>
             </div>
-            <div className="overflow-hidden">
-              <div
-                className="text-sm font-semibold text-slate-200 truncate"
-                title={user?.email || ""}
-              >
-                {user?.email}
-              </div>
-              <div className="text-xs text-slate-500">
-                {isConsultant ? "Nhân viên tư vấn" : "Quản trị viên"}
-              </div>
-            </div>
+            <button
+              type="button"
+              onClick={onCloseMobile}
+              className="md:hidden p-1.5 rounded-lg hover:bg-white/15 focus:outline-none"
+              aria-label="Đóng menu"
+            >
+              <X size={18} />
+            </button>
           </div>
-          <button
-            onClick={logout}
-            className="w-full flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-400 hover:text-red-400 hover:bg-red-400/10 rounded-lg transition-colors"
-          >
-            <LogOut size={16} />
-            Đăng xuất
-          </button>
+
+          <div className="flex-1 py-4 overflow-y-auto custom-scrollbar">
+            <nav className="space-y-4 px-3">
+              {filteredGroups.map((group) => (
+                <div key={group.title} className="space-y-1">
+                  <div className="px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                    {group.title}
+                  </div>
+                  {group.items.map((item) => {
+                    const hasSub = Boolean(item.subItems?.length);
+                    const isParentOnlyActive =
+                      item.path === "/admin"
+                        ? pathname === "/admin"
+                        : hasSub
+                        ? isApplicationsPage && !activeJobId
+                        : pathname.startsWith(item.path);
+
+                    return (
+                      <div key={item.name} className="space-y-1">
+                        <div className="flex items-center gap-1">
+                          <Link
+                            href={item.path}
+                            onClick={onCloseMobile}
+                            className={`flex-1 flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-[13.5px] font-medium whitespace-nowrap transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500/60 ${
+                              isParentOnlyActive
+                                ? "bg-[#D90000] text-white shadow-md shadow-red-950/40"
+                                : hasSub && isApplicationsPage
+                                ? "bg-slate-800/80 text-white"
+                                : "text-slate-300 hover:bg-slate-800/70 hover:text-white"
+                            }`}
+                          >
+                            <span className="flex items-center gap-2.5 truncate">
+                              {item.icon}
+                              <span className="truncate">{item.name}</span>
+                            </span>
+                            {typeof item.badge === "number" && item.badge > 0 && (
+                              <span className="min-w-5 h-5 px-1.5 rounded-full bg-yellow-400 text-red-950 font-black text-[11px] flex items-center justify-center">
+                                {item.badge}
+                              </span>
+                            )}
+                          </Link>
+                          {hasSub && (
+                            <button
+                              type="button"
+                              onClick={() => setAppsExpanded((v) => !v)}
+                              title={appsExpanded ? "Thu gọn mục con" : "Mở rộng mục con"}
+                              className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/70 transition-colors focus:outline-none"
+                            >
+                              {appsExpanded ? (
+                                <ChevronDown size={15} />
+                              ) : (
+                                <ChevronRight size={15} />
+                              )}
+                            </button>
+                          )}
+                        </div>
+
+                        {hasSub && appsExpanded && (
+                          <div className="ml-4 pl-3 border-l border-slate-700/70 space-y-0.5 py-0.5">
+                            {item.subItems!.map((sub) => {
+                              const isSubActive =
+                                isApplicationsPage && activeJobId === sub.jobId;
+                              return (
+                                <Link
+                                  key={sub.name}
+                                  href={sub.path}
+                                  onClick={onCloseMobile}
+                                  className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-red-400 ${
+                                    isSubActive
+                                      ? "bg-[#D90000] text-white font-semibold shadow-sm"
+                                      : "text-slate-400 hover:text-slate-100 hover:bg-slate-800/60"
+                                  }`}
+                                >
+                                  <span
+                                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                                      isSubActive ? "bg-yellow-300" : "bg-slate-600"
+                                    }`}
+                                  />
+                                  <span className="truncate">{sub.name}</span>
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              ))}
+            </nav>
+          </div>
+
+          <div className="p-4 border-t border-slate-800/60 bg-[#0B1120] shrink-0">
+            <div className="flex items-center gap-2.5 mb-3">
+              <div className="w-9 h-9 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-sm shadow-inner shrink-0">
+                {user?.email?.charAt(0).toUpperCase()}
+              </div>
+              <div className="overflow-hidden">
+                <div
+                  className="text-xs font-semibold text-slate-200 truncate"
+                  title={user?.email || ""}
+                >
+                  {user?.email}
+                </div>
+                <div className="text-[11px] text-slate-500">
+                  {isConsultant ? "Nhân viên tư vấn" : "Quản trị viên"}
+                </div>
+              </div>
+            </div>
+            <button
+              onClick={logout}
+              className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-slate-400 hover:text-red-400 hover:bg-red-400/10 rounded-lg transition-colors focus:outline-none"
+            >
+              <LogOut size={15} />
+              Đăng xuất
+            </button>
+          </div>
         </div>
-      </div>
-    </div>
+      </aside>
+    </>
+  );
+}
+
+function AdminSidebar({
+  isOpen,
+  onCloseMobile,
+  unreadChatCount,
+}: {
+  isOpen: boolean;
+  onCloseMobile: () => void;
+  unreadChatCount: number;
+}) {
+  return (
+    <Suspense fallback={null}>
+      <AdminSidebarContent
+        isOpen={isOpen}
+        onCloseMobile={onCloseMobile}
+        unreadChatCount={unreadChatCount}
+      />
+    </Suspense>
   );
 }
 
@@ -225,7 +358,20 @@ function AdminHeader({
   onInstallApp: () => void;
 }) {
   const { user, isConsultant, logout } = useAuth();
+  const pathname = usePathname();
   const [currentDate, setCurrentDate] = useState("");
+
+  const getHeaderTitle = () => {
+    if (pathname === "/admin") return "Tổng quan Dashboard";
+    if (pathname.startsWith("/admin/chat")) return "Chat Online & Hồ sơ";
+    if (pathname.startsWith("/admin/applications")) return "Quản lý hồ sơ ứng tuyển";
+    if (pathname.startsWith("/admin/tracking")) return "Theo dõi ứng viên";
+    if (pathname.startsWith("/admin/referrals")) return "Giới thiệu nhân sự";
+    if (pathname.startsWith("/admin/reports")) return "Báo cáo & Xuất dữ liệu";
+    if (pathname.startsWith("/admin/jobs")) return "Quản lý tin tuyển dụng";
+    if (pathname.startsWith("/admin/locations")) return "Khu vực tuyển dụng";
+    return "AGARI Admin";
+  };
 
   useEffect(() => {
     const now = new Date();
@@ -266,7 +412,7 @@ function AdminHeader({
           <div className="flex items-center gap-1.5 md:gap-2">
             <Users size={16} className="opacity-90 hidden sm:block" />
             <h2 className="font-bold text-sm sm:text-base md:text-lg tracking-wide truncate">
-              AGARI Admin
+              {getHeaderTitle()}
             </h2>
           </div>
         </div>
@@ -474,14 +620,15 @@ function AdminGuard({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen bg-[#F5F7FA] font-sans">
-      <AdminSidebar isOpen={isSidebarOpen} unreadChatCount={unreadChatCount} />
-
-      {isSidebarOpen && (
-        <div
-          className="fixed inset-0 bg-black/50 z-10 md:hidden"
-          onClick={() => setIsSidebarOpen(false)}
-        />
-      )}
+      <AdminSidebar
+        isOpen={isSidebarOpen}
+        onCloseMobile={() => {
+          if (typeof window !== "undefined" && window.innerWidth < 768) {
+            setIsSidebarOpen(false);
+          }
+        }}
+        unreadChatCount={unreadChatCount}
+      />
 
       <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
         <AdminHeader
