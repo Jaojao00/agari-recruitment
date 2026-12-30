@@ -213,8 +213,8 @@ export default function MeKongApplications({ jobIdFilter = "lap-vo-dong-thap,tho
     <>
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden min-h-[500px]">
         {/* Tabs & Filters */}
-        <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between border-b border-gray-200 gap-2 xl:gap-4 pr-3 sm:pr-4">
-          <div className="flex overflow-x-auto no-scrollbar">
+        <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between border-b border-gray-200 gap-2 xl:gap-4 md:pr-4">
+          <div className="flex flex-wrap gap-1.5 p-2.5 bg-slate-50/70 border-b border-slate-100 md:border-b-0 md:bg-transparent md:p-0 md:flex-nowrap md:overflow-x-auto no-scrollbar">
             {tabs.map((tab, idx) => {
               const count = getShiftFilteredData(idx).length;
               const isActive = activeTab === idx;
@@ -225,7 +225,11 @@ export default function MeKongApplications({ jobIdFilter = "lap-vo-dong-thap,tho
                     setActiveTab(idx);
                     setStatusFilter("ALL");
                   }}
-                  className={`px-3.5 sm:px-5 py-3 sm:py-4 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${isActive ? "border-b-2 border-[#D90000] text-[#D90000]" : "text-gray-500 hover:text-gray-700"}`}
+                  className={`px-2.5 py-1.5 rounded-lg border text-[11px] font-bold transition-colors whitespace-nowrap md:rounded-none md:border-0 md:bg-transparent md:px-5 md:py-4 md:text-sm md:font-semibold ${
+                    isActive
+                      ? "bg-[#D90000] text-white border-[#D90000] shadow-xs md:shadow-none md:border-b-2 md:border-[#D90000] md:text-[#D90000]"
+                      : "bg-white text-slate-600 border-slate-200 hover:bg-slate-100 md:text-gray-500 md:hover:text-gray-700 md:hover:bg-transparent"
+                  }`}
                 >
                   {tab.label} ({count})
                 </button>
@@ -233,14 +237,14 @@ export default function MeKongApplications({ jobIdFilter = "lap-vo-dong-thap,tho
             })}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 px-3 pb-2.5 xl:px-0 xl:pb-0 shrink-0">
-            <div className="flex items-center gap-1.5">
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-gray-500 whitespace-nowrap">
+          <div className="grid grid-cols-2 gap-2 px-2.5 pb-2.5 md:flex md:flex-wrap md:items-center md:gap-2.5 md:px-3 xl:px-0 xl:pb-0 shrink-0">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-gray-500 whitespace-nowrap">
                 <Clock size={14} className="text-[#D90000]" />
                 Ca làm:
               </span>
               <Select value={shiftFilter} onValueChange={(val) => setShiftFilter(val || "ALL")}>
-                <SelectTrigger className="h-8 min-w-[175px] sm:w-[210px] bg-slate-50 text-xs font-semibold">
+                <SelectTrigger className="h-8 w-full md:min-w-[175px] sm:w-[210px] bg-slate-50 text-xs font-semibold">
                   <SelectValue>
                     {shiftFilter === "ALL"
                       ? `Tất cả ca làm việc (${data.length})`
@@ -270,13 +274,13 @@ export default function MeKongApplications({ jobIdFilter = "lap-vo-dong-thap,tho
               </Select>
             </div>
 
-            <div className="flex items-center gap-1.5">
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-gray-500 whitespace-nowrap">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-gray-500 whitespace-nowrap">
                 <Filter size={13} className="text-[#D90000]" />
                 Trạng thái:
               </span>
               <Select value={statusFilter} onValueChange={(val) => setStatusFilter(val || "ALL")}>
-                <SelectTrigger className="h-8 min-w-[165px] sm:w-[195px] bg-slate-50 text-xs font-semibold">
+                <SelectTrigger className="h-8 w-full md:min-w-[165px] sm:w-[195px] bg-slate-50 text-xs font-semibold">
                   <SelectValue>
                     {statusFilter === "ALL"
                       ? `Tất cả trạng thái (${activeTabShiftData.length})`
@@ -317,14 +321,21 @@ export default function MeKongApplications({ jobIdFilter = "lap-vo-dong-thap,tho
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <span className="font-mono text-xs font-bold text-red-700 block">
-                          {app.applicationId}
-                        </span>
-                        <h3 className="font-bold text-sm text-slate-900 truncate">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span className="font-mono text-xs font-bold text-red-700">
+                            {app.applicationId}
+                          </span>
+                          {app.opsCode ? (
+                            <span className="text-[11px] font-mono font-semibold px-1.5 py-0.5 rounded bg-slate-200/80 text-slate-800">
+                              {app.opsCode}
+                            </span>
+                          ) : null}
+                        </div>
+                        <h3 className="font-bold text-sm text-slate-900 truncate mt-0.5">
                           {app.fullName}
                         </h3>
                         <p className="text-[11px] text-slate-500">
-                          {app.gender || "-"} • NS: {app.dateOfBirth || "-"} {app.opsCode ? `• ${app.opsCode}` : ""}
+                          {app.gender || "-"} • NS: {app.dateOfBirth || "-"}
                         </p>
                       </div>
                       <Link href={`/admin/applications/${encodeURIComponent(app.id || "")}`}>
