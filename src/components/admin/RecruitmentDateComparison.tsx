@@ -453,7 +453,7 @@ export default function RecruitmentDateComparison({
           </div>
 
           {/* 14-day Daily Bar Chart */}
-          <div className="rounded-xl border border-slate-200 p-4 space-y-3">
+          <div className="rounded-xl border border-slate-200 p-3 sm:p-4 space-y-3 overflow-hidden">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2 text-sm font-bold text-slate-800">
                 <BarChart3 size={16} className="text-[#D90000]" />
@@ -469,7 +469,8 @@ export default function RecruitmentDateComparison({
               </div>
             </div>
 
-            <div className="grid grid-cols-14 gap-1.5 sm:gap-2 items-end h-36 pt-4 overflow-x-auto min-w-[520px]">
+            <div className="overflow-x-auto pb-1">
+              <div className="grid grid-cols-14 gap-1.5 sm:gap-2 items-end h-36 pt-4 min-w-[520px]">
               {report.dailyTrend.map((d) => {
                 const hTotal = Math.max(4, Math.round((d.total / maxTrend) * 100));
                 const hPass = d.total > 0 ? Math.round((d.passedOrHired / maxTrend) * 100) : 0;
@@ -500,6 +501,7 @@ export default function RecruitmentDateComparison({
                   </div>
                 );
               })}
+              </div>
             </div>
           </div>
 

@@ -224,35 +224,6 @@ export default function UngTuyenPage() {
   });
 
   useEffect(() => {
-    // Tự động điền thông tin từ Hồ sơ Online đã lưu trên trình duyệt (nếu có)
-    try {
-      const savedRaw = window.localStorage.getItem("agari_candidate_profile");
-      if (savedRaw) {
-        const saved = JSON.parse(savedRaw);
-        if (saved.fullName) form.setValue("fullName", saved.fullName);
-        if (saved.phone) form.setValue("phone", saved.phone);
-        if (saved.email) form.setValue("email", saved.email);
-        if (saved.cccd) form.setValue("cccd", saved.cccd);
-        if (saved.dateOfBirth) form.setValue("dateOfBirth", saved.dateOfBirth);
-        if (saved.gender === "Nam" || saved.gender === "Nữ") {
-          form.setValue("gender", saved.gender);
-        }
-        if (saved.opsCode) form.setValue("opsCode", saved.opsCode);
-        if (saved.permanentAddress) {
-          form.setValue("permanentAddress", saved.permanentAddress);
-        }
-        if (saved.education) form.setValue("education", saved.education);
-        if (saved.preferredShift) {
-          form.setValue("preferredShift", saved.preferredShift);
-        }
-        if (saved.availableStartDate) {
-          form.setValue("availableStartDate", saved.availableStartDate);
-        }
-      }
-    } catch {
-      // ignore
-    }
-
     const requestedJob = new URLSearchParams(window.location.search).get("job");
     if (requestedJob && requestedJob in jobOptions) {
       const validJob = requestedJob as keyof typeof jobOptions;
